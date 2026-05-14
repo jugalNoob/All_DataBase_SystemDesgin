@@ -1,0 +1,17 @@
+6️⃣ Text Index6️⃣ Text Index
+
+Definition: Full-text search index on string fields.
+
+Syntax:
+
+db.manapis.createIndex({ description: "text" })
+
+
+Use case: Searching words, phrases in text.
+
+Query Example:
+
+db.manapis.find({ $text: { $search: "iPhone" } })
+
+
+Notes: Only one text index per collection.

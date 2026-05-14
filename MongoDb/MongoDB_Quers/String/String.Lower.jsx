@@ -1,0 +1,1 @@
+db.manapis.aggregate([{$project:{fullname:{$toUpper:'$name'}}}])

@@ -1,0 +1,79 @@
+const mongoose = require('mongoose');
+
+function createLogModelForDate(dateString) {
+  // Example: "2025_10_07" → logs_2025_10_07
+  const collectionName = `logs_${dateString}`;
+  
+  const LogSchema = new mongoose.Schema({
+    timestamp: { type: Date, default: Date.now },
+    level: { type: String, enum: ['info', 'warn', 'error'], default: 'info' },
+    message: { type: String, required: true },
+  }, { collection: collectionName });
+
+  return mongoose.model(`Log_${dateString}`, LogSchema);
+}
+
+module.exports = createLogModelForDate;
+3️⃣ Express Route to Add Logs
+js
+Copy code
+const express = require('express');
+const router = express.Router();
+const createLogModelForDate = require('../models/partitionedLog');
+
+router.post('/logs', async (req, res) => {
+  const { message, level } = req.body;
+  if (!message) return res.status(422).json({ error: "Message is required" });
+
+  // Partition collection by current date
+  const dateString = new Date().toISOString().split('T')[0].replace(/-/g, "_"); // "2025_10_07"
+  const LogModel = createLogModelForDate(dateString);
+
+  const log = new LogModel({ message, level });
+  await log.save();
+
+  res.status(201).json({ message: "Log saved", log });
+});
+
+module.exports = router;
+4️⃣ Express Route to Query Logs
+js
+Copy code
+router.get('/logs/:date', async (req, res) => {
+  const { date } = req.params; // "2025_10_07"
+  const LogModel = createLogModelForDate(date);
+
+  const logs = await LogModel.find().sort({ timestamp: -1 });
+  res.status(200).json({ logs });
+});
+5️⃣ Key Points
+Partitioning by date: Each day has its own collection.
+
+Fast queries: Only access relevant day's collection.
+
+Scalable: You can shard each collection to multiple servers later.
+
+Archiving: Older collections can be archived or deleted without affecting others.
+
+6️⃣ Sample SD Diagram
+yaml
+Copy code
+  Client
+    |
+    v
+  API Server (Express)
+    |
+    v
+MongoDB
+-------------------------------------
+| Collection: logs_2025_10_07       |
+| Collection: logs_2025_10_06       |
+| Collection: logs_2025_10_05       |
+-------------------------------------
+Writes go to today’s collection.
+
+Reads can target specific day(s).
+
+Easy to extend for sharding across servers.
+
+If you want, I can also make a version with Redis caching and sharding, so your logs are partitioned + cached + horizontally scalable, production-ready for MERN apps.

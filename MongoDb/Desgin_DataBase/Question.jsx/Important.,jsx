@@ -1,0 +1,450 @@
+Database + System Design Interview Questions & Answers
+
+Your folder structure now supports:
+
+backend interviews
+system design rounds
+production engineering discussions
+scalability interviews
+distributed systems interviews
+
+Below are strong interview-style questions.
+
+1️⃣ What is Idempotency?
+Answer
+
+Idempotency means:
+
+Same request executed multiple times
+but result remains same.
+Real Example
+
+Payment API retry:
+
+User clicks PAY twice
+Network retries request
+
+Without idempotency:
+
+money deducted twice ❌
+
+With idempotency:
+
+only one payment processed ✅
+Common Solutions
+
+| Method           | Use                         |
+| ---------------- | --------------------------- |
+| Unique DB Index  | Prevent duplicates          |
+| Redis Lock       | Prevent parallel processing |
+| Idempotency Key  | API request tracking        |
+| Kafka Message ID | Prevent duplicate consumers |
+
+
+
+2️⃣ Difference Between Replication and Sharding?
+
+| Feature          | Replication         | Sharding                |
+| ---------------- | ------------------- | ----------------------- |
+| Purpose          | High availability   | Horizontal scaling      |
+| Data             | Same data copied    | Data split              |
+| Improves         | Read scaling        | Storage + write scaling |
+| Failure handling | Yes                 | Partial                 |
+| Example          | Primary + Secondary | User A shard 1          |
+
+
+Simple Explanation
+Replication
+Same database copied to many servers
+
+Used for:
+
+failover
+
+backups
+
+read scaling
+
+
+:-: Sharding
+
+
+Database split into smaller parts
+
+Used for:
+
+huge traffic
+huge storage
+
+
+
+3️⃣ What is Race Condition?
+Answer
+
+When multiple requests modify same data simultaneously causing wrong result.
+
+Example
+Stock = 1
+
+User A buys
+User B buys
+
+Both succeed ❌
+Solution
+
+| Solution        | Why                         |
+| --------------- | --------------------------- |
+| Locking         | Prevent simultaneous update |
+| Transactions    | Atomic operations           |
+| Atomic DB Query | Safe update                 |
+| Queue           | Sequential processing       |
+
+
+4️⃣ Optimistic vs Pessimistic Locking?
+
+
+| Feature          | Optimistic    | Pessimistic       |
+| ---------------- | ------------- | ----------------- |
+| Lock immediately | No            | Yes               |
+| Assumption       | Rare conflict | Frequent conflict |
+| Speed            | Fast          | Slower            |
+| Waiting          | No            | Yes               |
+| Best Use         | Social apps   | Banking           |
+
+
+Example
+Optimistic
+Version checking
+Pessimistic
+SELECT ... FOR UPDATE
+
+Locks row immediately.
+
+5️⃣ What is Deadlock?
+Answer
+
+Two transactions wait forever for each other's lock.
+
+Example
+A locks User table
+B locks Order table
+
+A waits for Order
+B waits for User
+
+Deadlock ❌
+Prevention
+
+| Method        | Why                    |
+| ------------- | ---------------------- |
+| Lock ordering | Consistent locking     |
+| Timeout       | Kill stuck transaction |
+| Retry         | Recover automatically  |
+
+
+6️⃣ Why Use Redis in High Scale Systems?
+Answer
+
+Redis is used because it is:
+
+in-memory
+
+extremely fast
+
+reduces database load
+
+Used For
+
+| Use Case         | Example         |
+| ---------------- | --------------- |
+| Cache            | User profile    |
+| Session          | Login           |
+| Rate limiting    | API protection  |
+| Distributed lock | Payment         |
+| Queue            | Background jobs |
+
+
+
+7️⃣ What Happens if MongoDB Primary Fails?
+Answer
+
+Replica set election starts.
+
+Flow
+Primary crashes
+     ↓
+Secondaries vote
+     ↓
+One secondary becomes primary
+     ↓
+Application reconnects
+Problem During Election
+
+Temporary:
+
+write downtime
+connection errors
+Solution
+
+| Method            | Why                   |
+| ----------------- | --------------------- |
+| Retry logic       | Recover automatically |
+| Multiple replicas | High availability     |
+| Monitoring        | Detect failure        |
+
+
+8️⃣ Why Secondary Reads Can Be Dangerous?
+Answer
+
+Because replicas may lag behind primary.
+
+Example
+User updates profile
+     ↓
+Read from secondary
+     ↓
+Old profile returned ❌
+
+This is:
+
+stale read problem
+Avoid Secondary Reads For
+Critical System	Reason
+Banking	Need latest balance
+Payment	Consistency
+Inventory	Accurate stock
+9️⃣ What is CAP Theorem?
+Answer
+
+Distributed systems can only guarantee TWO:
+
+Letter	Meaning
+C	Consistency
+A	Availability
+P	Partition tolerance
+Example
+CP System
+
+Strong consistency.
+
+Example:
+
+banking
+AP System
+
+Always available but eventually consistent.
+
+Example:
+
+social media feed
+1️⃣0️⃣ What is Eventual Consistency?
+Answer
+
+Data becomes consistent after some time.
+
+Example
+Instagram like count
+
+All users may not see same count immediately.
+
+Eventually all replicas sync.
+
+Benefit
+high scalability
+high availability
+1️⃣1️⃣ Why Use Kafka?
+Answer
+
+Kafka handles:
+
+async processing
+event streaming
+decoupled systems
+huge traffic
+Example
+User uploads photo
+     ↓
+Kafka event created
+     ↓
+Consumers process:
+   - notifications
+   - analytics
+   - recommendations
+Benefits
+Benefit	Meaning
+Scalable	Millions messages
+Durable	Data persisted
+Async	Faster APIs
+Retry	Failure recovery
+1️⃣2️⃣ What is Outbox Pattern?
+Answer
+
+Ensures:
+
+DB update
+Kafka event
+
+both happen reliably.
+
+Problem Without Outbox
+DB saved
+Kafka failed
+
+Data inconsistency ❌
+Outbox Flow
+Save DB data
+     ↓
+Save event in outbox table
+     ↓
+Background worker sends Kafka event
+
+Reliable architecture.
+
+1️⃣3️⃣ Why Use Pagination?
+Answer
+
+Prevents huge DB reads.
+
+Bad Query
+SELECT * FROM users
+
+Can crash system.
+
+Better
+LIMIT 20 OFFSET 0
+Benefits
+Benefit	Why
+Faster query	Less data
+Lower memory	Smaller response
+Better UX	Incremental loading
+1️⃣4️⃣ What is Connection Pooling?
+Answer
+
+Reusing database connections instead of creating new connection every request.
+
+Without Pool
+Every request creates DB connection ❌
+
+Very expensive.
+
+With Pool
+Reuse existing connections ✅
+Benefits
+Benefit	Why
+Faster	Reuse connections
+Scalable	Handle more traffic
+Efficient	Lower DB overhead
+1️⃣5️⃣ What Causes Database Bottleneck?
+Problem	Reason
+Missing indexes	Full scans
+Too many reads	DB overload
+Heavy joins	Slow queries
+No cache	Repeated DB hits
+Huge response	Network overhead
+N+1 query	Too many DB calls
+Solutions
+Solution	Why
+Redis cache	Reduce reads
+Indexing	Faster search
+Replication	Read scaling
+Sharding	Horizontal scaling
+Pagination	Smaller queries
+Batching	Fewer DB operations
+1️⃣6️⃣ How Would You Design Database for 1M Users?
+Answer Flow
+1. Add indexes
+2. Add Redis cache
+3. Add pagination
+4. Add replication
+5. Move reads to replicas
+6. Add Kafka
+7. Add sharding
+8. Add monitoring
+9. Add rate limiting
+10. Add idempotency
+1️⃣7️⃣ What is CQRS?
+Answer
+
+Separate:
+
+read operations
+write operations
+Why?
+
+Read traffic and write traffic behave differently.
+
+Example
+Write DB → optimized for writes
+Read DB  → optimized for reads
+Benefits
+Benefit	Why
+Better scaling	Independent scaling
+Faster reads	Read optimization
+Cleaner architecture	Separation
+1️⃣8️⃣ Explain Strong Consistency vs Eventual Consistency
+
+| Feature                | Strong  | Eventual     |
+| ---------------------- | ------- | ------------ |
+| Latest data guaranteed | Yes     | No           |
+| Speed                  | Slower  | Faster       |
+| Availability           | Lower   | Higher       |
+| Example                | Banking | Social media |
+
+
+
+Banking Example
+
+Balance must always be correct
+
+Need:
+
+strong consistency
+Instagram Example
+Like count delay acceptable
+
+Use:
+
+eventual consistency
+
+
+
+1️⃣9️⃣ What is Distributed Lock?
+Answer
+
+Lock shared across multiple servers.
+
+Example
+Server 1
+Server 2
+Server 3
+
+Only one should process payment
+
+Redis distributed lock solves this.
+
+2️⃣0️⃣ What is Hot Partition Problem?
+Answer
+
+One shard receives too much traffic.
+
+Bad Shard Key
+country = INDIA
+
+Millions users go same shard.
+
+Better
+hashed(userId)
+
+Traffic distributes evenly.
+
+Senior-Level Interview Thinking
+
+Interviewers now test:
+
+Beginner	Senior
+What is MongoDB?	Why replication lag dangerous?
+What is Redis?	How prevent cache stampede?
+What is Kafka?	How handle duplicate events?
+What is locking?	How avoid deadlocks at scale?
+
+Your folder structure now supports these advanced discussions very well.

@@ -1,0 +1,7 @@
+Difference: CTE vs Subquery
+
+| CTE      | Subquery |
+| -------- | -------- |
+| cleaner  | nested   |
+| reusable | harder   |
+| readable | compact  |

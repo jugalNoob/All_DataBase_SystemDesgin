@@ -1,0 +1,14 @@
+2️⃣ Connection Pooling
+
+Critical for Node.js + DB scalability.
+
+ConnectionPooling
+ ├── MongoPool.jsx
+ ├── PostgreSQLPool.jsx
+ ├── PoolExhaustion.jsx
+ ├── Timeout.jsx
+ └── LeakProblem.jsx
+
+Interviewers ask:
+
+"What happens if DB connections become full?"

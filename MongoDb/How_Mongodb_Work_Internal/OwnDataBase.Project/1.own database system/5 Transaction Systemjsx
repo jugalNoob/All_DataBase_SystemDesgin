@@ -1,0 +1,17 @@
+🔵 PHASE 5: Transaction System (ACID)
+
+Now it becomes REAL DB.
+
+ACID:
+Atomicity
+Consistency
+Isolation
+Durability
+You need:
+locks (mutex / read-write locks)
+logs (WAL)
+rollback system
+DS used:
+queues
+stacks (rollback)
+concurrency control
