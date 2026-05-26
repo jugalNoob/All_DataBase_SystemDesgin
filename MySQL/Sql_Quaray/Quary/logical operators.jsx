@@ -7,4 +7,5 @@
 
 
 SELECT * FROM table
+
 WHERE age >= 20 AND (score < 50 OR score > 90);

@@ -68,7 +68,8 @@ ROLLBACK TO SAVEPOINT deduct_done;
 
 COMMIT;
 
-Only rolls back to the savepoint, not the entire transaction.
+Only rolls back to the savepoint, n
+ot the entire transaction.
 5️⃣ Transaction Isolation Levels (PostgreSQL)
 
 Isolation levels control concurrent transactions behavior:

@@ -1,7 +1,10 @@
 Got it! Let’s dive deep into SQL UPDATE — how it works, syntax, examples, and advanced usage. I’ll explain step by step so you can use it confidently.
 
 1️⃣ Basic UPDATE Syntax
+
+
 UPDATE table_name
+
 SET column1 = value1,
     column2 = value2
 WHERE condition;
@@ -26,8 +29,8 @@ Table users:
 
 Update age of Jugal:
 
-UPDATE users
-SET age = 31
+UPDATE users SET age = 31
+
 WHERE name = 'Jugal';
 
 
@@ -40,9 +43,8 @@ Result:
 | 3  | Rahul | 28  |
 
 3️⃣ Update Multiple Columns
-UPDATE users
-SET age = 32,
-    name = 'Jugal Sharma'
+UPDATE users SET age = 32,
+name = 'Jugal Sharma'
 WHERE id = 1;
 
 You can update one or more columns at a time.

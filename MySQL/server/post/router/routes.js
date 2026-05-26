@@ -2,7 +2,7 @@
 import express from 'express';
 const router = express.Router();
 import { Postuser } from '../controller/post.js';
-
+import { getAllUsers } from '../controller/get/Search.get.js';
 // POST /users
 
 
@@ -19,6 +19,23 @@ router.post('/post', async (req, res) => {
     res.status(400).json({ error: err.message });
   }
 });
+
+router.get('/getuser', async (req, res) => {
+  try {
+
+    const users = await getAllUsers(req);
+
+    res.json(users);
+
+  } catch (err) {
+
+    res.status(500).json({
+      error: err.message
+    });
+
+  }
+});
+
 
 export default router;
 
@@ -46,14 +63,5 @@ export default router;
 // });
 
 // // GET /users
-// router.get('/', async (req, res) => {
-//   try {
-//     const users = await getAllUsers();
-//     res.json(users);
-//   } catch (err) {
-//     res.status(500).json({ error: err.message });
-//   }
-// });
-
 
 // export default router

@@ -5,6 +5,7 @@ GROUP BY name;
 
 
 
+
 2:::
 SELECT id, name
 FROM users
@@ -69,5 +70,6 @@ GROUP BY age;
 SELECT age, COUNT(age)
 FROM public.users
 GROUP BY age
+
 HAVING AVG(age) > 25
 ORDER BY age DESC;

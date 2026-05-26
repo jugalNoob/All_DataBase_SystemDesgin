@@ -1,7 +1,4 @@
-
-
 import { Pool } from 'pg';
-
 
 export const pool = new Pool({
   user: 'postgres',
@@ -9,19 +6,18 @@ export const pool = new Pool({
   database: 'mydb',
   password: 'jugal786',
   port: 5432,
-  // optional for debugging
   max: 10,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 2000,
 });
 
+pool.on('connect', () => {
+  console.log('✅ PostgreSQL connected');
+});
 
-pool.connect()
-  .then(() => console.log('Connected to PostgreSQL'))
-  .catch(err => console.error('Connection error:', err));
-
-
-
+pool.on('error', (err) => {
+  console.error('❌ PostgreSQL error', err);
+});
 
 
 // 1️⃣ Install pg

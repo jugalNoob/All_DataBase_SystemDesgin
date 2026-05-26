@@ -2,6 +2,8 @@ Examples of LIKE patterns in SQL:
 
 1. Starts with A
 SELECT * FROM public.users
+
+
 WHERE name LIKE 'A%';
 
 Matches:
@@ -33,7 +35,9 @@ Explanation:
 
 3. Contains A
 
-SELECT * FROM public.users
+SELECT * FROM <public class="users">
+
+</public>
 WHERE name LIKE '%A%';
 
 Matches:

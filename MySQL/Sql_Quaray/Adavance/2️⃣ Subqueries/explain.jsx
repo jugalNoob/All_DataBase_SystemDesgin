@@ -1,3 +1,17 @@
+Outer Query
+│
+├── Needs average age
+│
+└── Runs Subquery First
+        │
+        └── AVG(age) = 30
+
+Then:
+
+WHERE age > 30
+
+
+
 2️⃣ Subqueries
 
 Subquery = query inside another query.

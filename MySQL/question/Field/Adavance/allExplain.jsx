@@ -13,6 +13,8 @@ Type
 
 
 🧠 2. Number Types
+
+
 age INTEGER
 price DECIMAL(10,2)
 
@@ -27,7 +29,9 @@ Type
 | FLOAT    | approximate          |
 
 
-🧠 3. Boolean
+🧠 3. Boolean]]
+
+
 is_active BOOLEAN
 
 

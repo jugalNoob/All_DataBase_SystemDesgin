@@ -1,5 +1,3 @@
-You can improve structure slightly like this:
-
 SQL
 │
 ├── Basics
@@ -7,49 +5,57 @@ SQL
 │   ├── WHERE
 │   ├── ORDER BY
 │   ├── LIMIT
+│   ├── DISTINCT
 │
 ├── Filtering
 │   ├── LIKE
 │   ├── IN
 │   ├── BETWEEN
-│   ├── Logical Operators
+│   ├── IS NULL
+│   ├── AND / OR / NOT
 │
 ├── Aggregation
 │   ├── COUNT
 │   ├── SUM
 │   ├── AVG
+│   ├── MIN / MAX
 │   ├── GROUP BY
 │   ├── HAVING
 │
-├── Joins
+├── Joins (VERY IMPORTANT)
 │   ├── INNER JOIN
 │   ├── LEFT JOIN
 │   ├── RIGHT JOIN
 │   ├── FULL JOIN
-│
-├── Window Functions
-│   ├── ROW_NUMBER
-│   ├── RANK
-│   ├── DENSE_RANK
-│   ├── LAG
-│   ├── LEAD
-│
-├── Optimization
-│   ├── Index
-│   ├── Query Optimization
-│   ├── EXPLAIN
-│
-├── Transactions
-│   ├── COMMIT
-│   ├── ROLLBACK
-│   ├── ACID
+│   ├── SELF JOIN
 │
 ├── Advanced
+│   ├── Subquery
 │   ├── CTE
-│   ├── Subqueries
+│   ├── Window Functions
+│   ├── Indexing
+│   ├── Transactions
+│   ├── ACID
+│   ├── Locks
+│
+├── Scaling
+│   ├── Replication
 │   ├── Partitioning
-│   ├── Materialized Views
+│   ├── Sharding
+│   ├── Query Optimization
+│   ├── Execution Plan
+│
+└── System Design Usage
+    ├── Pagination
+    ├── Leaderboards
+    ├── Analytics
+    ├── Banking
+    ├── Inventory
+    ├── Reporting
 
+
+
+    
 Most important topics still missing for backend/system design interviews:
 
 EXPLAIN ANALYZE
