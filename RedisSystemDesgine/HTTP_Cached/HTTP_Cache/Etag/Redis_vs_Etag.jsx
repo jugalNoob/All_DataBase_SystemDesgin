@@ -14,6 +14,7 @@ Interview-ready explanation
 No hard words, no confusion.
 
 1️⃣ Difference Between the Two Codes
+
 ❌ First Code (WITHOUT ETag)
 // Redis → MongoDB → Response
 return res.status(200).json(data);
@@ -33,9 +34,13 @@ Even if data never changed
 Same data sent 100 times
 
 ✅ Second Code (WITH ETag)
+
+
 if (req.headers["if-none-match"] === etag) {
   return res.status(304).end();
 }
+
+
 
 What changes?
 
@@ -55,6 +60,7 @@ Only headers sent
 
 No JSON body
 
+
 2️⃣ What is ETag (Very Easy Words)
 
 ETag is a unique ID of your response data
@@ -64,6 +70,7 @@ Think of ETag like:
 🧾 Bill number / fingerprint of data
 
 Same data → same ETag
+
 Changed data → new ETag
 
 3️⃣ How ETag Works (Step-by-Step)
@@ -155,7 +162,9 @@ Server:
 Using both improves performance, scalability, and bandwidth efficiency.”
 
 8️⃣ One-Line Memory Trick 🧠
+
 Redis saves database
+
 ETag saves network
 
 ✅ Final Summary

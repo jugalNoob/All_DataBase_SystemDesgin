@@ -5,6 +5,19 @@ WHERE salary = (
     FROM employees
 );
 
+
+::00::
+
+SELECT *
+FROM public.users
+WHERE age >= (
+    SELECT AVG(age)
+    FROM public.users
+);
+
+
+
+
 ::::::::::::::::::::::::::::
 
 

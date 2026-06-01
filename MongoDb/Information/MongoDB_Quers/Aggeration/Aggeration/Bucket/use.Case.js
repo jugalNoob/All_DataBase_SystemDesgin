@@ -15,6 +15,7 @@ business intelligence
 
 
 Real-Life Use Cases
+
 1️⃣ E-Commerce Analytics
 
 Group customers by age.
@@ -33,6 +34,7 @@ recommendations
 Example:
 
 Flipkart
+
 Amazon
 2️⃣ Salary Analytics
 0-50k

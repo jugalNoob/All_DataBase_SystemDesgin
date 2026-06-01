@@ -9,6 +9,7 @@ Performance Note
 $group can use lots of RAM because MongoDB:
 
 keeps groups in memory
+
 stores accumulator values
 
 Large grouping may:

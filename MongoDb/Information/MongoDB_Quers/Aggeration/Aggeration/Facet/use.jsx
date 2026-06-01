@@ -147,3 +147,42 @@ Important Interview Point
 | One aggregation output | Multiple outputs   |
 | Single pipeline        | Multiple pipelines |
 | Simple grouping        | Parallel analytics |
+
+
+
+Real Company Example
+
+Suppose an Admin Dashboard needs:
+
+User List
+Total Users
+Active Users
+Average Age
+Top Cities
+
+Instead of:
+
+Query 1 -> User List
+Query 2 -> Total Count
+Query 3 -> Active Count
+Query 4 -> Avg Age
+Query 5 -> Top Cities
+
+You can do:
+
+{
+  $facet:{
+     users:[...],
+     totalUsers:[...],
+     activeUsers:[...],
+     averageAge:[...],
+     topCities:[...]
+  }
+}
+
+One aggregation call returns everything.
+
+
+
+
+

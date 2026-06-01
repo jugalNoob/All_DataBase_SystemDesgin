@@ -1,0 +1,11 @@
+$match
+$project
+$group
+$lookup
+$facet
+$bucket
+$bucketAuto
+$unwind
+$replaceRoot
+$cond
+$setWindowFields

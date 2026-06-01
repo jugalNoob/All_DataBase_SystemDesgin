@@ -4,7 +4,6 @@
 | Schema       | Flexible / dynamic                                          | Fixed / structured                                                |
 | Querying     | MongoDB Query Language (MQL), aggregation pipeline          | SQL syntax (`SELECT`, `JOIN`, `GROUP BY`, etc.)                   |
 | Indexing     | Single-field, compound, text, TTL, array                    | B-Tree, hash, composite, partial, expression, full-text           |
-| Transactions | Multi-document transactions in replica sets                 | Multi-statement transactions with ACID                            |
 | Use Cases    | Flexible apps, fast development, JSON data, analytics, logs | Structured data, finance, reporting, complex joins, ACID critical |
 
 

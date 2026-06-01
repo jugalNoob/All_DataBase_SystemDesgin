@@ -81,25 +81,33 @@ import { User } from '../model/student_logine.js'
 
 rout.get("/jugal", async (req, res) => {
 
+  const clientETag = req.headers["if-none-match"];
   
   const data = await User.find().lean();
 
   const etag = crypto
+
     .createHash("sha1")
     .update(JSON.stringify(data))
     .digest("hex");
 
-  res.setHeader("ETag", `"${etag}"`);
+
+
   res.setHeader("Cache-Control", "private, max-age=0");
 
-  const clientETag = req.headers["if-none-match"];
+
 
   if (clientETag === `"${etag}"`) {
     console.log("same data , 304");
     return res.status(304).end();
   }
 
+
+    res.setHeader("ETag", `"${etag}"`);
+
   console.log("data check in my 200");
+
+  
   res.status(200).json(data);
 });
 

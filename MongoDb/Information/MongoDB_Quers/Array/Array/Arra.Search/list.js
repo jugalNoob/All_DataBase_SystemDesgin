@@ -1,3 +1,16 @@
+
+Important Difference
+
+
+| Operator | Meaning           | Order Matters | Extra Values Allowed |
+| -------- | ----------------- | ------------- | -------------------- |
+| `$in`    | Any value matches | ❌             | ✅                    |
+| `$all`   | All values exist  | ❌             | ✅                    |
+| `$eq`    | Exact full array  | ✅             | ❌                    |
+
+
+
+
 1️⃣ $in → Match ANY value
 db.manapis.find({
   hobbies: { $in: ['reboot', 'firewall'] }

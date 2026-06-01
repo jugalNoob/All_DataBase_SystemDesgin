@@ -187,6 +187,8 @@ Multiple nodes think they are primary (rare, prevented by voting).
 Use readConcern: "majority"
 Use writeConcern: "majority"
 Read from primary
+
+
 2️⃣5️⃣ Real-world Example?
 
 👉

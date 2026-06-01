@@ -149,16 +149,20 @@ microservices architecture exists
 scalable async processing needed
 
 
-
+ 
 Easy Analogy
 
 
 
 Most Important Interview Point
+
 Pub/Sub
 Fast but unreliable
+
+
 List
 Reliable queue but limited scaling
+
 Stream
 Modern event streaming system
 

@@ -10,6 +10,8 @@ Sample Document
 
 Adds value to array.
 
+
+
 db.users.updateOne(
   { name: "Jugal" },
   {
@@ -22,7 +24,12 @@ Before
 ["coding", "redis"]
 After
 ["coding", "redis", "kafka"]
+
+
+
+
 2️⃣ $push + $each → Add Multiple Values
+
 db.users.updateOne(
   { name: "Jugal" },
   {
@@ -52,7 +59,10 @@ db.users.updateOne(
 
 If "redis" already exists → nothing added.
 
+
+
 4️⃣ $addToSet + $each
+
 db.users.updateOne(
   { name: "Jugal" },
   {
@@ -67,6 +77,8 @@ db.users.updateOne(
 Only unique values inserted.
 
 5️⃣ $pull → Remove Value
+
+
 db.users.updateOne(
   { name: "Jugal" },
   {
@@ -79,6 +91,8 @@ Before
 ["coding", "redis", "kafka"]
 After
 ["coding", "kafka"]
+
+
 6️⃣ $pop → Remove First or Last
 Remove last item
 db.users.updateOne(
@@ -90,6 +104,10 @@ db.users.updateOne(
   }
 )
 Remove first item
+
+
+
+
 db.users.updateOne(
   { name: "Jugal" },
   {
@@ -99,6 +117,8 @@ db.users.updateOne(
   }
 )
 7️⃣ Update Specific Index
+
+
 db.users.updateOne(
   { name: "Jugal" },
   {
@@ -111,6 +131,8 @@ Before
 ["coding", "redis"]
 After
 ["backend", "redis"]
+
+
 8️⃣ Positional Operator $
 
 Update matched array element.
@@ -150,6 +172,8 @@ Before
 [10, 20, 30]
 After
 [100, 100, 100]
+
+
 🔟 arrayFilters
 
 Advanced selective update.

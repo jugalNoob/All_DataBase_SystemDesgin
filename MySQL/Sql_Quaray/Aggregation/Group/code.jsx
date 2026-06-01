@@ -73,3 +73,10 @@ GROUP BY age
 
 HAVING AVG(age) > 25
 ORDER BY age DESC;
+
+
+
+SELECT name, age, COUNT(*)
+FROM public.users
+GROUP BY name, age
+ORDER BY age ASC;

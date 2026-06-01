@@ -47,6 +47,7 @@ I’ve grouped them so you can revise smartly 👇
 👉 Yes, if $match and $sort are early
 
 🟡 INDEXING & PERFORMANCE
+
 11. What is a covered query
 
 👉 Query satisfied using only index (no document fetch)

@@ -59,6 +59,8 @@ Difference between no-cache vs no-store?
 ETag: "abc123"
 
 🔹 2.2 Request Flow
+
+
 1st request:
 → Server returns data + ETag
 
@@ -91,13 +93,21 @@ res.setHeader('Last-Modified', new Date().toUTCString());
 
 
 👉 Interview:
+
+
 ETag vs Last-Modified?
 
 ETag → accurate
 Last-Modified → faster but less precise
+
+
 ⚡ STEP 3: Redis Caching (REAL SYSTEM)
+
+
 🔹 3.1 Why Redis?
 In-memory → super fast
+
+
 Reduce DB load
 🔹 3.2 Flow
 GET /user/1

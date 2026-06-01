@@ -27,7 +27,9 @@ ACID properties
 Normalization (1NF, 2NF, 3NF)
 
 💻 Practice
+
 SELECT name,
+
        RANK() OVER (ORDER BY salary DESC)
 FROM employees;
 

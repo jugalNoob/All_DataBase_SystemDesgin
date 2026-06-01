@@ -11,3 +11,21 @@ Index Type | Fields                            | Use Case                | Notes
 | Hashed     | 1 field                           | Sharding key            | Only equality queries         |
 | Covered    | Index contains all queried fields | Max performance         | IXSCAN only                   |
 | Wildcard   | "$**"                             | Dynamic fields          | Good for schemaless           |
+
+
+
+
+Indexing
+├── Single Index
+├── Compound Index
+├── Multikey Index
+├── Text Index
+├── TTL Index
+├── Sparse Index
+├── Partial Index
+├── Unique Index
+├── Covered Query
+├── Explain Execution Stats
+├── Index Optimization
+├── Index vs Collection Scan
+└── Real Interview Questions

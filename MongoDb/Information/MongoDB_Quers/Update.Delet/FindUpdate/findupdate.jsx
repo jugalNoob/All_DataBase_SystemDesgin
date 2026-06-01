@@ -2,7 +2,8 @@
 
 👉 Simple Definition:
 
-“findOneAndUpdate() finds a document, updates it, and returns the document — all in a single operation.”
+“findOneAndUpdate() finds a document, updates it,
+and returns the document — all in a single operation.”
 
 ✅ Syntax
 db.collection.findOneAndUpdate(

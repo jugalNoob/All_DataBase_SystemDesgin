@@ -1,0 +1,30 @@
+4. Array To Object
+
+Convert array into object.
+
+Data
+{
+  fields: [
+    { k: "name", v: "Jugal" },
+    { k: "age", v: 25 }
+  ]
+}
+Use $arrayToObject
+db.users.aggregate([
+  {
+    $project: {
+      userObject: {
+        $arrayToObject: "$fields"
+      }
+    }
+  }
+])
+
+Output:
+
+{
+  userObject: {
+    name: "Jugal",
+    age: 25
+  }
+}

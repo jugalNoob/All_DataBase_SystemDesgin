@@ -1,3 +1,18 @@
+| Operator    | Work         |
+| ----------- | ------------ |
+| `$sum`      | Total        |
+| `$avg`      | Average      |
+| `$min`      | Minimum      |
+| `$max`      | Maximum      |
+| `$push`     | Add to array |
+| `$addToSet` | Unique array |
+| `$first`    | First value  |
+| `$last`     | Last value   |
+
+
+
+
+
 Meaning of Every Field
 1️⃣ $group
 $group
@@ -30,6 +45,7 @@ means:
 NOT actual MongoDB document _id.
 
 3️⃣ names
+
 names: { $push: "$name" }
 
 Creates array of names.

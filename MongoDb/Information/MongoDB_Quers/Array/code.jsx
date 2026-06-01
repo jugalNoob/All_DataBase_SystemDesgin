@@ -17,7 +17,10 @@ $push
 $inc
 $map
 $reduce
+
+
 2️⃣ Notification System
+
 notifications:[]
 
 Used with:
@@ -25,7 +28,11 @@ Used with:
 $push
 $slice
 $sort
+
+
 3️⃣ Permission System
+
+
 roles:["admin","editor"]
 
 Used with:
@@ -33,7 +40,12 @@ Used with:
 $in
 $all
 $addToSet
+
+
+
 4️⃣ Analytics
+
+
 orders:[100,200,300]
 
 Used with:
@@ -81,12 +93,19 @@ Company Interview Level
 If you understand:
 
 array query
+
 array update
+
 aggregation arrays
+
 $map
+
 $filter
+
 $reduce
+
 arrayFilters
+
 pipeline updates
 
 then you are already above many junior backend developers in MongoDB.
