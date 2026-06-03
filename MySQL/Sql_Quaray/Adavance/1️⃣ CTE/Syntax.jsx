@@ -1,51 +1,43 @@
-1️⃣ CTE (Common Table Expression)
-
-CTE means:
-
-👉 Temporary named result set inside query.
-
-Used to make complex queries clean and readable.
-
-Syntax
-WITH temp_name AS (
-    SELECT ...
-)
-SELECT * FROM temp_name;
-Example
-users table
-
-
-
-| id | name  | age |
-| -- | ----- | --- |
-| 1  | Ram   | 20  |
-| 2  | Aman  | 35  |
-| 3  | Shyam | 40  |
-
-
-
-Query
-
 WITH adults AS (
-    SELECT * 
+    SELECT *
     FROM users
     WHERE age > 30
 )
+SELECT * FROM adults;
 
+ vs  
+
+SELECT * from  public.users
+where age > 30
+
+
+::--:: 2
+
+
+WITH adults AS (
+    SELECT *
+    FROM users
+    WHERE age > 30
+)
 SELECT name, age
 FROM adults;
 
-Result
 
-| name  | age |
-| ----- | --- |
-| Aman  | 35  |
-| Shyam | 40  |
+::--:: 3
 
+🔥 Example 2 (multiple CTEs)
+WITH adults AS (
+    SELECT *
+    FROM users
+    WHERE age > 30
+),
+rich_adults AS (
+    SELECT *
+    FROM adults
+    WHERE salary > 50000
+)
+SELECT *
+FROM rich_adults;
 
-Flow
-users table
-   ↓
-CTE creates temporary result
-   ↓
-main query uses it
+👉 You can chain logic step by step.
+

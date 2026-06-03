@@ -1,3 +1,12 @@
+select * from public.users
+where age >(
+      select AVG(age)
+	   from public.users 
+)
+
+::::::::::::::::::::
+
+
 SELECT name
 FROM employees
 WHERE salary = (

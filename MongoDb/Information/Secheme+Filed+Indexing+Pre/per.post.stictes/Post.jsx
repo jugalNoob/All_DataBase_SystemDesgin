@@ -56,6 +56,7 @@ Use when:
 ❌ Not for hashing passwords
 
 2️⃣ post('find')
+
 userSchema.post('find', function (docs) {
   console.log(`Fetched ${docs.length} users`)
 })

@@ -1,5 +1,7 @@
 Great 👍
-Let’s do Mongoose methods A-to-Z in very easy English, with examples, use-cases, mistakes, and interview points.
+Let’s do Mongoose methods A-to-Z in very easy
+ English, with examples, use-cases, mistakes,
+  and interview points.
 
 📌 What are methods in Mongoose?
 👉 methods are functions that belong to ONE document (one row)
@@ -31,7 +33,9 @@ schema.methods.methodName = function () {
 ⚠️ Never use arrow function (=>)
 
 🔥 Basic Example
+
 userSchema.methods.sayHello = function () {
+
   return `Hello ${this.name}`
 }
 
@@ -78,7 +82,10 @@ uses document fields
 user-specific action
 
 🧠 Common Use-Cases (MOST IMPORTANT)
+
 1️⃣ Password comparison (MOST USED)
+
+
 userSchema.methods.comparePassword = function (password) {
   return bcrypt.compare(password, this.password)
 }
@@ -90,6 +97,8 @@ const user = await User.findOne({ email })
 const isMatch = await user.comparePassword(password)
 
 2️⃣ Generate JWT Token
+
+
 userSchema.methods.generateAccessToken = function () {
   return jwt.sign(
     { userId: this._id, email: this.email },

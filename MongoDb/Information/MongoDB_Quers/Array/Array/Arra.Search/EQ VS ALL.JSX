@@ -1,23 +1,39 @@
-This is a very common confusion. $all and $eq look similar, but they behave very differently.
+This is a very common confusion. $all 
+and $eq look similar, but they behave
+ very differently.
 
 Sample Data
 {
+
+
   name: "Jugal",
   skills: ["Node", "MongoDB", "Kafka"]
+
+
 }
+
 $eq = Exact Array Match
 
 Query:
 
 db.users.find({
+
+
   skills: {
+
+
     $eq: ["Node", "MongoDB", "Kafka"]
+
+
   }
+
+
 })
 
 Meaning:
 
 The entire array must be exactly the same.
+
 
 Matches:
 
@@ -26,12 +42,15 @@ Matches:
 Does NOT match:
 
 ["Node", "MongoDB"]               // missing Kafka
+
 ["Kafka", "Node", "MongoDB"]      // different order
+
 ["Node", "MongoDB", "Kafka", "Redis"] // extra value
 
 Think:
 
 $eq = Full array equality
+
 $all = Contains All Values
 
 Query:

@@ -1,17 +1,207 @@
-6️⃣ Text Index6️⃣ Text Index
+What is a Text Index?
 
-Definition: Full-text search index on string fields.
+A Text Index allows MongoDB to perform full-text search on string fields.
 
-Syntax:
+Without a text index, MongoDB searches exact values.
 
-db.manapis.createIndex({ description: "text" })
+With a text index, MongoDB can search words inside large text content.
 
+Example Collection
+{
+  name: "iPhone 16",
+  description: "Latest Apple smartphone with AI features"
+}
 
-Use case: Searching words, phrases in text.
+{
+  name: "Samsung Galaxy",
+  description: "Android smartphone with excellent camera"
+}
 
-Query Example:
+{
+  name: "MacBook Pro",
+  description: "Apple laptop for developers"
+}
+Create Text Index
+db.manapis.createIndex({
+  description: "text"
+})
 
-db.manapis.find({ $text: { $search: "iPhone" } })
+MongoDB creates a special index for words inside description.
 
+Search Example
+db.manapis.find({
+  $text: {
+    $search: "Apple"
+  }
+})
 
-Notes: Only one text index per collection.
+Result:
+
+{
+  name: "iPhone 16",
+  description: "Latest Apple smartphone with AI features"
+}
+
+{
+  name: "MacBook Pro",
+  description: "Apple laptop for developers"
+}
+
+Because both descriptions contain the word Apple.
+
+Search Multiple Words
+db.manapis.find({
+  $text: {
+    $search: "Apple laptop"
+  }
+})
+
+MongoDB searches for:
+
+Apple
+OR
+laptop
+
+and returns matching documents.
+
+Phrase Search
+
+Search an exact phrase:
+
+db.manapis.find({
+  $text: {
+    $search: "\"Apple smartphone\""
+  }
+})
+
+Notice the escaped quotes:
+
+"Apple smartphone"
+
+MongoDB looks for that exact phrase.
+
+Without Text Index
+
+Query:
+
+db.manapis.find({
+  description: "Apple"
+})
+
+MongoDB expects the entire field to equal "Apple".
+
+It won't find:
+
+"Latest Apple smartphone with AI features"
+
+because it's not an exact match.
+
+Real Project Examples
+E-Commerce
+
+Products:
+
+{
+  name: "iPhone 16",
+  description: "Apple smartphone"
+}
+
+Search:
+
+db.products.find({
+  $text: {
+    $search: "smartphone"
+  }
+})
+Blog System
+{
+  title: "Learn MongoDB",
+  content: "MongoDB indexing tutorial"
+}
+
+Search:
+
+db.blogs.find({
+  $text: {
+    $search: "MongoDB"
+  }
+})
+Job Portal
+{
+  title: "Node.js Developer",
+  skills: "Node.js Express MongoDB Kafka"
+}
+
+Search:
+
+db.jobs.find({
+  $text: {
+    $search: "Kafka"
+  }
+})
+Why Only One Text Index?
+
+MongoDB allows one text index per collection.
+
+❌ Not allowed:
+
+db.manapis.createIndex({
+  description: "text"
+})
+
+db.manapis.createIndex({
+  title: "text"
+})
+
+Instead combine fields:
+
+db.manapis.createIndex({
+  title: "text",
+  description: "text"
+})
+
+Now both fields participate in text search.
+
+Difference: Normal Index vs Text Index
+Normal Index
+db.users.createIndex({
+  name: 1
+})
+
+Good for:
+
+db.users.find({
+  name: "Jugal"
+})
+
+Exact matches.
+
+Text Index
+db.users.createIndex({
+  bio: "text"
+})
+
+Good for:
+
+db.users.find({
+  $text: {
+    $search: "backend developer"
+  }
+})
+
+Searching words and phrases.
+
+Interview Answer
+
+A Text Index is a special MongoDB index used for full-text search on string fields. It enables searching words and phrases inside text content using the $text operator, which is useful for blogs, product search, job portals, and document search systems.
+
+Easy Memory Trick
+Normal Index  → Exact Match
+Text Index    → Word Search
+
+Examples:
+
+{name: "Jugal"}      -> Normal Index
+{description: "..."} -> Text Index
+
+Think of Text Index as MongoDB's built-in search engine for text fields.

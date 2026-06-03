@@ -16,6 +16,8 @@ const userSchema = new mongoose.Schema({
 
 
 👉 This is a single collection (User)
+
+
 👉 Most fields are simple attributes, not relationships
 
 🔍 Now Identify Relationships

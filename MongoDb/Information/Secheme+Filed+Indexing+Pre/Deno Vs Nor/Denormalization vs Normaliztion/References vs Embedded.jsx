@@ -39,6 +39,8 @@ Orders
 ❌ Cons: Multiple queries or joins needed
 
 2️⃣ Denormalization → Use Embedding (Embedded Scheme)
+
+
 Keep related data inside the same document.
 Good for fast reads.
 Some duplication is okay.
@@ -71,6 +73,7 @@ Users
 
 
 ✅ Pros: Fast reads, simple queries
+
 ❌ Cons: Harder to update repeated info, uses more space
 
 Quick Tip to Remember
