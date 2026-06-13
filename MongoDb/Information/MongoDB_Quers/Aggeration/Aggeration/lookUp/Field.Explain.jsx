@@ -1,5 +1,9 @@
 Meaning of Every Field
+
+
 1️⃣ from
+
+
 from: "users"
 Meaning
 
@@ -8,6 +12,8 @@ Which collection to join.
 MongoDB reads:
 
 users collection
+
+
 2️⃣ localField
 localField: "userId"
 
@@ -17,6 +23,7 @@ Here:
 
 orders.userId
 3️⃣ foreignField
+
 foreignField: "_id"
 
 Field from joined collection.

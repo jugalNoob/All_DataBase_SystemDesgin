@@ -33,6 +33,8 @@ Reviews → Separate collection
 Rating summary → Embedded in product
 
 🗂 2️⃣ Final Production Schema
+
+
 ✅ Product Schema (Main Collection)
 const ProductSchema = new mongoose.Schema({
   name: { type: String, index: true },

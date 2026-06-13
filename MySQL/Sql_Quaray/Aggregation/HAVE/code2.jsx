@@ -20,3 +20,10 @@ HAVING  COUNT(age) < 3
 ORDER BY  age  ASC
 
 
+::---:::
+
+SELECT age , Count(age) FROM public.users
+GROUP BY age
+HAVING  MAX(age) > 22
+ORDER by age ASC
+LIMIT 4

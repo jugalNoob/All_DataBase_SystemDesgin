@@ -20,10 +20,16 @@ $group
 Aggregation stage used for:
 
 grouping documents
+
 calculations
+
 analytics
+
 2️⃣ _id
+
 _id: "$age"
+
+
 Meaning
 
 Group documents by age.
@@ -31,7 +37,9 @@ Group documents by age.
 MongoDB creates groups like:
 
 20 → group
+
 25 → group
+
 Important
 
 Inside $group:

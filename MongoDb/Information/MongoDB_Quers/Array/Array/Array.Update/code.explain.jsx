@@ -31,7 +31,7 @@ db.users.updateOne(
 
 db.manapis.updateOne(
   { age:52 },
-  { $pull: { hobbies: 'XXNX' } }
+  { $pull: { hobbies: 'XXNX' , 'jugal' } }
 )
 
 
@@ -66,6 +66,7 @@ db.manapis.updateOne(
 | `-1`  | remove FIRST element |
 
 🧠 Mental model
+
 $pop  → stack/queue behavior (first/last remove)
 $pull → search & delete by value
 

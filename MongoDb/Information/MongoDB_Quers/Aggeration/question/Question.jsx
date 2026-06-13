@@ -57,21 +57,27 @@ How do you handle large datasets in aggregation?
 🚀 4. Real-World Scenario Questions
 
 Write a pipeline to:
+
 👉 Count users per country
 
 Write a pipeline to:
+
 👉 Find top 5 users with highest age
 
 Write a pipeline:
+
 👉 Join users and orders collection using $lookup
 
 Write a pipeline:
+
 👉 Flatten array of hobbies using $unwind
 
 Write a pipeline:
+
 👉 Group users and calculate average age
 
 Write a pipeline:
+
 👉 Filter users (age > 25) and sort by latest
 
 🧠 5. Debug / Optimization Questions
@@ -89,12 +95,14 @@ How do you reduce memory usage in aggregation?
 🔥 6. Expert Level (FAANG Style)
 
 Design an aggregation pipeline for:
+
 👉 Instagram feed (posts + likes + comments)
 
 How would you handle:
 👉 10 million records aggregation efficiently?
 
 When would you move aggregation logic to:
+
 👉 application layer (Node.js)?
 
 How do you combine:

@@ -20,12 +20,23 @@ db.manapis.findOneAndUpdate(
 
 📌 What Happens
 Finds document with _id: 1
+
+
 Increments views
+
 Returns the document
 🔥 Important Options
 ✅ Return Updated Document
 
-db.manapis.findOneAndUpdate({age:50} , {$inc:{age:1}},{ returnDocument: "after" })
+db.manapis.findOneAndUpdate(
+  { _id: 1 },
+  { $inc: { views: 1 } }
+)
+
+
+
+db.manapis.findOneAndUpdate({age:50} , {$inc:{age:1}},
+  { returnDocument: "after" })
 
 
 

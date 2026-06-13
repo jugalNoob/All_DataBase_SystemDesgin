@@ -20,13 +20,16 @@ db.manapis.aggregate([
 What it does:
 
 Runs three pipelines at once, creating three arrays:
+
+
 young → people <20
 adults → people 20–39
 seniors → people 40+
 
 Real-life use case:
 
-HR dashboard showing employees split into age groups in one query.
+HR dashboard showing employees split into
+ age groups in one query.
 
 
 2️⃣ $facet with $project – Select specific fields per pipeline

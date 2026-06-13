@@ -33,6 +33,18 @@ db.manapis.aggregate([{$project:{status:{
   $cond:{  if:{$gte:['$age' ,18]} , 
   then:'$name'  , else:0}  }}}])
 
+db.manapis.aggregate([
+  {
+    $project: {
+      condiation: {
+        $cond: [
+          { $gte: ["$age", 45] },
+          { $toUpper: "$name" },
+          0
+        ]
+      }
+    }
+  }
 
   
 

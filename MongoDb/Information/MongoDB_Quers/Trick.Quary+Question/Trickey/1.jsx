@@ -11,6 +11,8 @@ Multiple condition
 db.manapis.find({ age: { $gt: 20 } })
 
 AND condition
+
+
 db.manapis.find({
   age: { $gt: 20 },
   gender: "male"
@@ -23,6 +25,8 @@ db.manapis.find({
     { age: 25 }
   ]
 })
+
+
 
 2️⃣ Projection Tricks
 
@@ -41,7 +45,9 @@ show age
 hide _id
 
 3️⃣ Sorting + Limit (Interview Favorite)
+
 db.manapis.find()
+
 .sort({ age: -1 })
 .limit(5)
 
@@ -51,6 +57,8 @@ Meaning
 Top 5 highest age
 
 4️⃣ Aggregation Basics
+
+
 Group by age
 db.manapis.aggregate([
   {
@@ -61,6 +69,8 @@ db.manapis.aggregate([
 ])
 
 Count users by age
+
+
 db.manapis.aggregate([
   {
     $group: {

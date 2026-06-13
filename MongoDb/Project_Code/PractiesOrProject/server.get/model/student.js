@@ -26,6 +26,8 @@ userSchema.index({ email: 1 }, { unique: true });
 
 userSchema.index({ date: -1 });
 
+
+
 // inboxSchema.index(
 //   { processedAt: 1 },
 //   { expireAfterSeconds: 604800 } // 7 days

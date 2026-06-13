@@ -1,29 +1,15 @@
-CTE makes query cleaner.
-
-Real Backend Usage
-
-Analytics
-
-WITH sales AS (
-   SELECT user_id, SUM(amount) total
-   FROM payments
-   GROUP BY user_id
+WITH filtered AS (
+    SELECT *
+    FROM public.users
+),
+adults AS (
+    SELECT *
+    FROM filtered
+    WHERE age >= 18
+),
+minors AS (
+    SELECT *
+    FROM filtered
+    WHERE age < 18
 )
-
-SELECT *
-FROM sales
-WHERE total > 10000;
-Recursive CTE
-
-Used for:
-
-trees
-folders
-comments
-org hierarchy
-
-Example:
-
-CEO
- ├── Manager
- │     ├── Employee
+SELECT * FROM minors;

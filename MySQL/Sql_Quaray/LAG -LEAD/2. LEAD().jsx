@@ -1,14 +1,37 @@
-🧠 2. LEAD() → “Next row value”
+🔹 LEAD()
+SELECT
+    id,
+    name,
+    salary,
+    LEAD(salary) OVER(ORDER BY id) AS next_salary
+FROM employees;
 
-SELECT date, amount,
+Output:
 
-       LEAD(amount) OVER (ORDER BY date) AS next_amount
-       
-FROM orders;
+id	name	salary	next_salary
+1	John	1000	1200
+2	Mike	1200	1500
+3	Sara	1500	NULL
+Meaning
 
-✔ Output:
+For each row:
 
-date        amount   next_amount
-01-01       100      150
-01-02       150      120
-01-03       120      NULL
+Look 1 row forward
+Return that value
+🧠 Memory Trick
+LAG  = Look Back 👈
+LEAD = Look Ahead 👉
+🔥 Compare Current vs Previous Salary
+SELECT
+    name,
+    salary,
+    LAG(salary) OVER(ORDER BY id) AS prev_salary,
+    salary - LAG(salary) OVER(ORDER BY id) AS difference
+FROM employees;
+
+Output:
+
+name	salary	prev_salary	difference
+John	1000	NULL	NULL
+Mike	1200	1000	200
+Sara	1500	1200	300
