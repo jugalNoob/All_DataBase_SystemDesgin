@@ -1,3 +1,14 @@
+
+
+userSchema.index({ price: 1, age: 1, isEligible: 1 ,hobby:1 });
+
+userSchema.index({price: 1, age: 1})
+
+userSchema.index({isEligible: 1 ,hobby:1})
+
+
+
+
 userSchema.index({ name: "text" });
 
 userSchema.index({ country: 1, price: 1, _id: 1 });
@@ -7,8 +18,6 @@ userSchema.index({ country: 1, age: 1, _id: 1 });
 userSchema.index({ email: 1 }, { unique: true });
 
 userSchema.index({ date: -1 });
-
-
 
 
 import  mongoose from  'mongoose'

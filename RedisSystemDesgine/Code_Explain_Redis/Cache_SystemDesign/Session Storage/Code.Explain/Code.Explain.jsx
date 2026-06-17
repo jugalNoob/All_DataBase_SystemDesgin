@@ -34,6 +34,8 @@ const RedisStore = require("connect-redis").default;
 const app = express();
 
 app.use(express.json());
+
+
 3. Attach Redis to session store
 
 app.use(
@@ -53,6 +55,8 @@ app.use(
 
 
 app.post("/login", (req, res) => {
+
+
   const { username } = req.body;
 
   // fake login check
@@ -67,6 +71,8 @@ app.post("/login", (req, res) => {
   res.send("Logged in successfully");
 });
 📦 5. Protected Route (Read Session)
+
+
 app.get("/dashboard", (req, res) => {
   if (!req.session.user) {
     return res.status(401).send("Not logged in");
@@ -74,6 +80,8 @@ app.get("/dashboard", (req, res) => {
 
   res.send(`Welcome ${req.session.user.username}`);
 });
+
+
 🚪 6. Logout (Destroy Session)
 app.post("/logout", (req, res) => {
   req.session.destroy(() => {

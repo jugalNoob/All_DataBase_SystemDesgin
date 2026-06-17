@@ -1,7 +1,16 @@
 2. What is $$ROOT ?
 
 One of the most asked aggregation questions.
-
+.users.aggregate([
+  {
+    $group: {
+      _id: "$age",
+      users: {
+        $push: "$$ROOT"
+      }
+    }
+  }
+])
 Example Data
 {
   _id: 1,
@@ -15,16 +24,7 @@ means:
 
 Current complete document
 Example
-db.users.aggregate([
-  {
-    $group: {
-      _id: "$age",
-      users: {
-        $push: "$$ROOT"
-      }
-    }
-  }
-])
+db
 Data
 { name: "John", age: 25 }
 { name: "Mike", age: 25 }

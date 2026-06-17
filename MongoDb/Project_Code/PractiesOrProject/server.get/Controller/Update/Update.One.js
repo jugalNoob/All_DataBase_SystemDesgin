@@ -1,8 +1,15 @@
 
-import {User} from "../../model/Version.Student.js";
+import redis from "../../config/redisClient.js";
+import argon2 from "argon2";
+import { User } from "../../model/student_logine.js";
+import { asyncHandler } from "../../util/Try_catch.js";
+
+
 
 
 export const user_update = async (req, res) => {
+
+  
   const { email, password } = req.body;
 
   // 1️⃣ Validate input
@@ -34,11 +41,15 @@ try {
   // 4️⃣ Update user with optimistic concurrency
 const updatedUser = await User.findOneAndUpdate(
   { email, __v: user.__v },  // check current version
+
+
   { 
     $set: { password:password,   lastUpdateDate: new Date() }, 
     $inc: { __v: 1 }          // increment version
   },
-  { new: true }
+
+
+  { new: true },
 );
 
 if (!updatedUser) throw new Error("Conflict detected, please retry");

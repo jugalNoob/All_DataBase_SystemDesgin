@@ -12,42 +12,69 @@ users
   salary,
   created_at
 )
+
+
 1. All Users
 SELECT *
 FROM users;
+
+
 2. Specific Columns
 SELECT name, age
 FROM users;
+
+
 3. Age Greater Than 18
+
 SELECT *
 FROM users
 WHERE age > 18;
+
+
 4. Between
 SELECT *
 FROM users
 WHERE age BETWEEN 20 AND 30;
+
+
+
 5. IN
 SELECT *
 FROM users
 WHERE city IN ('Delhi','Mumbai');
+
+
 6. LIKE
 SELECT *
 FROM users
 WHERE name LIKE 'J%';
+
+
 7. NULL Check
 SELECT *
 FROM users
 WHERE city IS NULL;
+
+
 8. NOT NULL
 SELECT *
 FROM users
 WHERE city IS NOT NULL;
+
+
 9. DISTINCT
+
 SELECT DISTINCT city
 FROM users;
+
+
 10. Count Records
+
+
 SELECT COUNT(*)
 FROM users;
+
+
 11. Max Salary
 SELECT MAX(salary)
 FROM users;
@@ -64,31 +91,55 @@ FROM users;
 SELECT *
 FROM users
 ORDER BY salary DESC;
+
+
 16. Top 5 Records
+
 SELECT *
 FROM users
 LIMIT 5;
+
+
 17. Pagination
 SELECT *
 FROM users
 LIMIT 10 OFFSET 20;
+
+
 18. Group By City
+
+
 SELECT city, COUNT(*)
+
 FROM users
+
 GROUP BY city;
+
+
 19. Having
+
 SELECT city, COUNT(*)
 FROM users
 GROUP BY city
 HAVING COUNT(*) > 5;
+
+
 20. Update Record
+
 UPDATE users
 SET city='Delhi'
 WHERE id=1;
+
+
 21. Delete Record
+
+
 DELETE FROM users
 WHERE id=1;
+
+
 22. Second Highest Salary
+
 SELECT MAX(salary)
 FROM users
 WHERE salary <

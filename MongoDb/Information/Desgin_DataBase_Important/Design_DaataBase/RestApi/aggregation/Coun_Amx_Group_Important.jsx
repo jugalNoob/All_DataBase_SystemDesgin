@@ -1,3 +1,54 @@
+db.manapis.aggregate([
+  {
+    $group: {
+      _id: "$age",
+      count: { $sum: 1 }
+    }
+  },
+  {
+    $sort: {
+      _id: 1
+    }
+  }
+]) vs db.manapis.aggregate([{$sort:{age:1}},
+  {
+    $group: {
+      _id: "$age",
+      count: { $sum: 1 }
+    }
+  }
+]) this number so differnet why explain easy 
+
+
+$sort before $group
+  ↓
+sorts original documents
+
+$sort after $group
+  ↓
+sorts grouped results
+
+For counting ages, the safest pattern is:
+
+
+
+Important check specfiyes
+
+db.manapis.aggregate([
+  {
+    $match: {
+      age: 60
+    }
+  },
+  {
+    $group: {
+      _id: "$age",
+      count: { $sum: 1 }
+    }
+  }
+])
+
+
 You can use MongoDB Aggregation.
 
 Suppose data:
@@ -31,6 +82,8 @@ Result:
   { _id: 22, count: 1 }
 ]
 Age with highest count
+
+
 db.manapis.aggregate([
   {
     $group: {

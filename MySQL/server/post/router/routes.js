@@ -1,16 +1,48 @@
 // routes/users.js
 import express from 'express';
 const router = express.Router();
-import { Postuser } from '../controller/post.js';
+import {  createUser  } from '../controller/Join.Post/Post.join.js';
+import {createMessage} from '../controller/Join.Post/message.Join.js'
 import { getAllUsers } from '../controller/get/Search.get.js';
 // POST /users
 
 
-router.post('/post', async (req, res) => {
-  const { name, email, age } = req.body;
+
+
+router.post('/message', async (req, res) => {
+  const { from_user_id, to_user_id, message } = req.body;
 
   try {
-    const user = await Postuser(name, email, age);
+    const result = await createMessage(
+      from_user_id,
+      to_user_id,
+      message
+    );
+
+    res.status(201).json(result);
+
+  } catch (err) {
+    console.log(err);
+    res.status(400).json({ error: err.message });
+  }
+});
+
+///Post user start row class 
+
+
+
+
+
+router.post('/post', async (req, res) => {
+  const { name, age, country, price } = req.body;
+
+  try {
+    const user = await createUser(
+      name,
+      age,
+      country,
+      price
+    );
 
     res.status(201).json(user);
 
@@ -19,6 +51,9 @@ router.post('/post', async (req, res) => {
     res.status(400).json({ error: err.message });
   }
 });
+
+
+
 
 router.get('/getuser', async (req, res) => {
   try {
