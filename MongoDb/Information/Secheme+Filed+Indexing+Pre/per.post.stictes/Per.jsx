@@ -3,7 +3,8 @@
 
 pre means:
 
-Run this function BEFORE a Mongoose operation happens
+Run this function BEFORE 
+a Mongoose operation happens
 
 It is called middleware / hook.
 
@@ -24,7 +25,7 @@ Logging
 You should not trust controllers to do this every time.
 
 🔹 Basic Syntax
-schema.pre('save', function (next) {
+schema.pre('findOne', function (next) {
   // logic here
   next();
 });
@@ -34,9 +35,11 @@ schema.pre() → register hook
 
 'save' → event
 
-function() → must NOT be arrow function
+function() → must NOT be
+arrow function
 
-next() → allow operation to continue
+next() → allow 
+operation to continue
 
 🔹 What does this mean in pre?
 

@@ -32,28 +32,45 @@ router.post('/message', async (req, res) => {
 
 
 
-
-router.post('/post', async (req, res) => {
-  const { name, age, country, price } = req.body;
+router.post("/post", async (req, res) => {
+    console.log(req.body); // <-- Add this
+  const {
+    name,
+    age,
+    country,
+    price,
+    hobbies,
+    addresses
+  } = req.body;
 
   try {
     const user = await createUser(
       name,
       age,
       country,
-      price
+      price,
+      hobbies,
+      addresses
     );
 
-    res.status(201).json(user);
 
+    console.log(user)
+console.log(hobbies); // ['Coding', 'Cricket']
+console.log(addresses)
+console.log(Array.isArray(hobbies)); // true
+
+console.log('PARAMS:', [name, age, country, price, hobbies, JSON.stringify(addresses)]);
+
+
+    res.status(201).json(user);
   } catch (err) {
-    console.log(err);
-    res.status(400).json({ error: err.message });
+    res.status(400).json({
+      error: err.message
+    });
   }
 });
 
-
-
+/////////////// ------------------------------------->>
 
 router.get('/getuser', async (req, res) => {
   try {

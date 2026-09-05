@@ -12,7 +12,9 @@ Data
 }
 Goal
 ["NodeJS", "MongoDB", "Redis", "Kafka"]
+
 Using $reduce
+
 db.users.aggregate([
   {
     $project: {

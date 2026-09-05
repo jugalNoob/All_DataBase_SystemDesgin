@@ -1,0 +1,55 @@
+db.main.aggregate([
+{
+    $facet:{
+        totalUsers:[
+            {
+                $count:"count"
+            }
+        ],
+
+        verified:[
+            {
+                $match:{
+                    verified:true
+                }
+            },
+            {
+                $count:"count"
+            }
+        ],
+
+        admins:[
+            {
+                $match:{
+                    role:"Admin"
+                }
+            },
+            {
+                $count:"count"
+            }
+        ],
+
+        averageLogin:[
+            {
+                $group:{
+                    _id:null,
+                    average:{
+                        $avg:"$loginCount"
+                    }
+                }
+            }
+        ],
+
+        topUsers:[
+            {
+                $sort:{
+                    loginCount:-1
+                }
+            },
+            {
+                $limit:5
+            }
+        ]
+    }
+}
+])

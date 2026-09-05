@@ -14,6 +14,7 @@ Bad:
 Problem:
 
 loads huge arrays
+
 memory explosion
 {
   $lookup: {

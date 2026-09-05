@@ -1,23 +1,21 @@
-// insertUser.js
-// const pool = require('./db');
+import { pool } from "../connect/pg.js";
 
-import {pool} from '../../connect/pg.js'
+export const createUser = async (name, age, country, price, hobbies, addresses) => {
+  const { rows } = await pool.query(
+    `
+    INSERT INTO users (name, age, country, price, hobbies, addresses)
+    VALUES ($1, $2, $3, $4, $5::text[], $6::jsonb)
+    RETURNING *;
+    `,
+    [
+      name,
+      age,
+      country,
+      price,
+      Array.isArray(hobbies) ? hobbies : [],
+      JSON.stringify(addresses ?? []),
+    ]
+  );
 
-export const Postuser = async (name, email, age) => {
-  try {
-    const res = await pool.query(
-      `INSERT INTO users (name, email, age) 
-       VALUES ($1, $2, $3) 
-       RETURNING *`,
-      [name, email, age]
-      
-    );
-
-    console.log('User added:', res.rows[0]);
-    return res.rows[0];
-
-  } catch (err) {
-    console.error('Error inserting user:', err.message);
-    throw err;
-  }
+  return rows[0];
 };

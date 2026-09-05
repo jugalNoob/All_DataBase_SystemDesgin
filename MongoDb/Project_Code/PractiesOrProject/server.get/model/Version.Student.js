@@ -1,23 +1,78 @@
 import mongoose from "mongoose";
 
+
+const updateUserSchema = new mongoose.Schema(
+  {
+    failedAttempts: {
+      type: Number,
+      default: 0
+    },
+
+    blockedUntil: {
+      type: Date,
+      default: null
+    },
+
+    process: {
+      type: String,
+      enum: ["PENDING", "ERROR", "COMPLETED"],
+      default: "PENDING"
+    },
+
+    status: {
+      type: String,
+      enum: ["INACTIVE", "ACTIVE"],
+      default: "INACTIVE"
+    },
+
+    updateCount: {
+      type: Number,
+      default: 0
+    }
+  },
+  { _id: false }
+);
+
 const userSchema = new mongoose.Schema(
   {
-    name: { type: String, required: true },
-    email: { type: String, required: true, unique: true },
-   formSubmitTime: { 
-      type: Date, 
-      default: Date.now   // automatically stores submit time
+    name: {
+      type: String,
+      required: true
     },
-    password :{ type: String, required: true, unique: true },
-    // balance: { type: Number, default: 0 },
 
-    lastUpdateDate: { type: Date, default: null } // last update / last login
+    email: {
+      type: String,
+      required: true,
+      unique: true
+    },
+
+    password: {
+      type: String,
+      required: true
+    },
+
+    formSubmitTime: {
+      type: Date,
+      default: Date.now
+    },
+
+   usersupdate: {
+    type: updateUserSchema,
+    default: () => ({})
+},
+
+
+
+    lastUpdateDate: {
+      type: Date,
+      default: null
+    }
   },
   {
     optimisticConcurrency: true,
-    versionKey: "__v",
-   // timestamps: true  // 🔥 automatically adds createdAt & updatedAt          // ✅ default version field
+    versionKey: "__v"
   }
 );
+
 
 export const User = mongoose.model("Live", userSchema);

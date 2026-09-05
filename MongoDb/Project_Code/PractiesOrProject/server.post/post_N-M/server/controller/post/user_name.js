@@ -5,6 +5,9 @@ import User from "../../model/Chat_Base/user_Info.js";
 export const createUser = async (req, res) => {
 
   try {
+
+    const {name , email}=req.body
+
   const user = await User.create(
     [{ name, email }],
     { writeConcern: { w: "majority", wtimeout: 2000 } }

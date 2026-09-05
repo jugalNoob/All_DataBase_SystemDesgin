@@ -1,0 +1,18 @@
+                 CACHE SYSTEM
+                      │
+       ┌──────────────┼──────────────┐
+       │              │              │
+     READ           PROBLEMS        WRITE
+       │              │              │
+ Cache-Aside      Penetration     Write-Through
+ L1 + L2          Breakdown       Write-Behind
+ HTTP + ETag      Avalanche
+                  Thundering Herd
+                  Hot Key
+       │
+       ├── SWR
+       ├── Cache Warming
+       ├── Invalidation
+       ├── Distributed Lock
+       ├── Eviction
+       └── Consistency

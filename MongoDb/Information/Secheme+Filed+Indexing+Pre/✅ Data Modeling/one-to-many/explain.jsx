@@ -55,6 +55,7 @@ Always read together
 }
 
 👍 Why this is better?
+
 Scalable 🚀
 No document size limit problem
 Easy pagination
@@ -63,7 +64,8 @@ Get User Orders
 db.orders.find({ userId: 1 })
 
 
-👉 This is how real apps work (Flipkart, Instagram)
+👉 This is how real apps
+ work (Flipkart, Instagram)
 
 🔥 Mongoose Example (Production)
 const orderSchema = new mongoose.Schema({
@@ -112,7 +114,16 @@ db.orders.createIndex({ userId: 1 })
 
 🧠 Short Interview Answer
 
-One-to-many means one document is related to multiple documents. In MongoDB, it can be implemented using embedding for small datasets or referencing for large, scalable systems where related data is stored in separate collections.
+One-to-many means one 
+document is related to 
+multiple documents. In 
+MongoDB, it can be 
+implemented using 
+embedding for small d
+atasets or referencing for 
+large, scalable systems where
+ related data is stored in 
+ separate collections.
 
 If you want next 🔥
 I can explain:

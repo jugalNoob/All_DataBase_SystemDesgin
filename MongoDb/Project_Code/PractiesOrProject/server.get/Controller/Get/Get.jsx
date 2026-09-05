@@ -1,4 +1,4 @@
-import { buildStudentQuery } from './quaray.js';
+import { buildStudentQuery } from './';
 
 
 app.get("/users", async (req, res) => {

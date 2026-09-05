@@ -17,11 +17,18 @@ Data:
 
 Query:
 
-db.users.aggregate([
+
+db.manapis.aggregate([{$project:{
+   jugal:{ $arrayElemAt:
+    ['$hobbies' , 1]  } } }])
+
+
+
+db.manapis.aggregate([
 {
   $project:{
     thirdSkill:{
-      $arrayElemAt:["$skills", 2]
+      $arrayElemAt:["$hobbies", 2]
     }
   }
 }
@@ -36,6 +43,19 @@ Output:
 Because:
 
 skills = ["Node","MongoDB","Kafka","Redis"]
+
+
+db.manapis.aggregate([
+{
+  $project:{
+    thirdSkill:{
+      $arrayElemAt:["$hobbies", 0]
+    }
+  }
+}
+])
+
+
 
 Index:
 0 -> Node
@@ -189,4 +209,11 @@ Result:
 Kafka
 Interview Answer
 
-$arrayElemAt returns the element at a specified index from an array. Indexes start at 0, and negative indexes can be used to access elements from the end of the array. It is commonly used to get the first item, last item, latest comment, first order, or a specific array element during aggregation.
+$arrayElemAt returns the element at a specified
+ index from an array. Indexes start at 0, 
+ and negative indexes can be used to access 
+ elements from the end of the array. 
+ It is commonly used to get the first item,
+  last item, latest comment, first order, 
+  or a specific array 
+element during aggregation.

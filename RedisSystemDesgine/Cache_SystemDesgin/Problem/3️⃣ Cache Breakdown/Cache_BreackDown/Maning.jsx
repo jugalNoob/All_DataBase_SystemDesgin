@@ -1,0 +1,1 @@
+Yes. For Cache Breakdown, focus on the case where one very popular key expires and many requests suddenly hit the database.

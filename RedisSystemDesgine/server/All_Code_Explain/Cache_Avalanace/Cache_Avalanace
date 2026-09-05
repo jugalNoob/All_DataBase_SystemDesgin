@@ -1,0 +1,21 @@
+function test(base=300 , min=0.1  ,max=0.2){
+    let first=min+Math.random()*(max-min)
+    let second=base* first
+    let rand=Math.floor(base -second + Math.random() * 2*second)
+    return rand
+}
+
+for (let i = 0; i < 5; i++) {
+    let mai = test(300, 0.1, 0.2);
+    console.log(mai);
+}
+
+
+setEx(key  , mai , object)
+
+
+1.  Option  ::
+
+Random Math 
+
+let rand=Math.floor(Math.Random()*100)

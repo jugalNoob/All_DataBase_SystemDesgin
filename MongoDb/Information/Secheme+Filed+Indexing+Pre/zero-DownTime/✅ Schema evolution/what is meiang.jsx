@@ -72,6 +72,13 @@ db.users.updateMany(
   { $set: { phone: null } }
 )
 
+
+db.users.updateMany(
+  {age},
+  { $set: { phone: null } }
+)
+
+
 🚀 3. Schema Evolution in MongoDB (Flexible)
 
 MongoDB = schema-less

@@ -18,20 +18,11 @@ const userSchema = new mongoose.Schema({
     trim: true
   },
 
-  isOnline: {
-    type: Boolean,
-    default: false
-  },
-
-  lastSeen: {
-    type: Date,
-    default: Date.now // ✅ correct
-  }
 
 }, { timestamps: true });
 
 
 
-const User = mongoose.model("User", userSchema);
+const User = mongoose.model("Usermessage", userSchema);
 
 export default User;

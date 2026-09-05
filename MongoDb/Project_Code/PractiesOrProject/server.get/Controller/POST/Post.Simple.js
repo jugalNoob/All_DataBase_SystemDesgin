@@ -31,7 +31,6 @@ export const user_from = async (req, res) => {
       name,
       email,
       password,
-      shortId: shortid.generate(),
     });
 
     // 5️⃣ Secure response

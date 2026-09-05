@@ -73,3 +73,8 @@ SELECT product_id,
        SUM(amount) AS revenue
 FROM orders
 GROUP BY product_id;
+
+
+select  name,count(name) from public.users
+group by name
+having count(name) >= 1

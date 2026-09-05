@@ -59,6 +59,7 @@ where  age  in  (10 , 22 , 21)
 6 .// How to check null and how to remove 
 
 SELECT name,age FROM public.users
+
 where age  is  NULL // check null 
 
 SELECT name,age FROM public.users
@@ -73,5 +74,6 @@ Remove duplicate values and return
 
 
  SELECT DISTINCT country
+ 
 FROM users;
 

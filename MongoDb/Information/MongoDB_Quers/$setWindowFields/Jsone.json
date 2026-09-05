@@ -1,0 +1,66 @@
+[
+  {
+    "_id": {
+      "$oid": "6a393a58a97690ca89a0b8b9"
+    },
+    "name": "Jugal",
+    "department": "IT",
+    "salary": 50000
+  },
+  {
+    "_id": {
+      "$oid": "6a393a9ba97690ca89a0b8c6"
+    },
+    "name": "Ankit",
+    "department": "IT",
+    "salary": 25000
+  },
+  {
+    "_id": {
+      "$oid": "6a393a9ba97690ca89a0b8c5"
+    },
+    "name": "Ravi",
+    "department": "HR",
+    "salary": 45000
+  },
+  {
+    "_id": {
+      "$oid": "6a393a9ba97690ca89a0b8c7"
+    },
+    "name": "Anku",
+    "department": "HR",
+    "salary": 50000
+  },
+  {
+    "_id": {
+      "$oid": "6a393a9ba97690ca89a0b8c1"
+    },
+    "name": "Jugal",
+    "department": "IT",
+    "salary": 35000
+  },
+  {
+    "_id": {
+      "$oid": "6a393a9ba97690ca89a0b8c4"
+    },
+    "name": "Mohan",
+    "department": "IT",
+    "salary": 70000
+  },
+  {
+    "_id": {
+      "$oid": "6a393a9ba97690ca89a0b8c2"
+    },
+    "name": "Ram",
+    "department": "IT",
+    "salary": 60000
+  },
+  {
+    "_id": {
+      "$oid": "6a393a9ba97690ca89a0b8c3"
+    },
+    "name": "Shyam",
+    "department": "HR",
+    "salary": 40000
+  }
+]

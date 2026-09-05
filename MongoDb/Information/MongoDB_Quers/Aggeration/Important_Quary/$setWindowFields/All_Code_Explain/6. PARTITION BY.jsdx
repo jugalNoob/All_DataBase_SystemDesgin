@@ -1,0 +1,31 @@
+6. PARTITION BY
+SQL
+PARTITION BY department
+
+Groups records logically before calculating window functions.
+
+MongoDB
+partitionBy: "$department"
+
+Example:
+
+db.lives.aggregate([{$setWindowFields:{ partitionBy:'$department', sortBy:{name:1} , output:{  jugalsharma  :{  $rank:{} } }  }}])
+
+
+
+
+
+$partitionBy
+Output
+IT Department
+
+50000 Rank=1
+60000 Rank=2
+70000 Rank=3
+
+HR Department
+
+40000 Rank=1
+45000 Rank=2
+
+Ranking restarts for every department.

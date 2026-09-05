@@ -1,0 +1,1 @@
+db.objectarray.aggregate([{ $unwind:{ path:'$timers' , includeArrayIndex:'jugal' } } , {$limit:2}])

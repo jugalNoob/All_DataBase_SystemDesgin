@@ -39,6 +39,7 @@ PARTITION BY
 → Create groups
 
 ORDER BY
+
 → Decide ranking order
 
 If an interviewer asks only one window-function question, it's very often:

@@ -19,15 +19,24 @@ WHERE salary < (
     SELECT MAX(salary)
     FROM users
 );
+
+
 2. Top 3 Highest Salaries
+
 Window Function
+
 SELECT *
+
 FROM (
+
     SELECT *,
            DENSE_RANK() OVER(ORDER BY salary DESC) AS rnk
     FROM users
+    
 ) t
 WHERE rnk <= 3;
+
+
 3. Duplicate Records
 SELECT name, COUNT(*)
 FROM users

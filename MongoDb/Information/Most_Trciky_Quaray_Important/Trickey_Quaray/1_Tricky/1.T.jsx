@@ -1,3 +1,30 @@
+//Multi Sort Important :::::::::::::::::::
+
+db.manapis.find().sort({
+    age: 1,
+    name: 1
+}).limit(5)
+
+
+
+//Get 18 eq and Then CountDSocument s
+
+db.manapis.countDocuments({
+  age: { $eq: 18 }
+})
+
+
+
+//Between 
+
+db.manapis.find({
+  age: {
+    $gt: 10,
+    $lt: 30
+  }
+})
+
+
 These are good beginner/intermediate MongoDB queries, but for interviews, "tricky" queries usually combine multiple operators.
 
 1. Age exists, greater than 18, less than 60
@@ -11,9 +38,13 @@ db.manapis.find({
   }
 })
 
+db.manapis.find({and:[{age:{$gt:10}} , {age:{$lt:30}}]})
+
 Meaning
 
 18 < age < 60
+
+
 2. Find users whose age is NOT 18
 
 
@@ -24,6 +55,7 @@ db.manapis.find({
 Meaning
 
 Not Equal
+
 3. Find users whose age is either 20, 25, or 30
 
 db.manapis.find({
@@ -44,6 +76,8 @@ db.manapis.find({
 
 4.5  :::::::::::::::::::::::
 
+with exists , Types
+
 db.manapis.find({
   age: {
     $gt: 18,
@@ -54,6 +88,9 @@ db.manapis.find({
 
 
 5. Find users with age > 18 AND status = ACTIVE
+
+
+
 db.manapis.find({
   age: { $gt: 18 },
   status: "ACTIVE"
@@ -62,6 +99,8 @@ db.manapis.find({
 MongoDB automatically applies AND.
 
 6. Find users with age > 60 OR age < 18
+
+
 db.manapis.find({
   $or: [
     { age: { $gt: 60 } },
@@ -69,6 +108,7 @@ db.manapis.find({
   ]
 })
 7. Find users whose name starts with J
+
 db.manapis.find({
   name: /^J/
 })
@@ -127,6 +167,8 @@ db.manapis.find({
 })
 
 
+db.manapis.distinct('age' , {age:{$exists:true}})
+
 13. Projection Trick Question
 
 db.manapis.find({age:{$gt:10}} , {_id:0,name:1,age:1})
@@ -163,6 +205,10 @@ db.manapis.find({
 
 15. Find users where age is null OR missing
 
+
+db.manapis.find({
+  age: null
+})
 
 db.manapis.find({
   age: null

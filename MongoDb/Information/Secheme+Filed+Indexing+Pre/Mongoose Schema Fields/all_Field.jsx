@@ -113,7 +113,9 @@ email: {
 Automatically adds:
 
 createdAt
+
 updatedAt
+
 const schema = new mongoose.Schema(
   {
     name: String
@@ -121,7 +123,9 @@ const schema = new mongoose.Schema(
   { timestamps: true }
 );
 
+
 8. 🔐 select (hide fields)
+
 password: { type: String, select: false }
 
 
@@ -170,6 +174,8 @@ const UserSchema = new mongoose.Schema({
       ref: "Order"
     }
   ]
+
+  
 }, {
   timestamps: true
 });

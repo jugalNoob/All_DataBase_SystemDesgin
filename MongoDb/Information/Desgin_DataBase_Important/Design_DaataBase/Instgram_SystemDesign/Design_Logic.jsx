@@ -18,6 +18,9 @@ Before database design, understand the core features:
 6. Home feed (very important)
 7. Search users/posts
 8. Stories (temporary posts)
+
+
+
 🏗️ 2. FINAL DATABASE ARCHITECTURE
 PostgreSQL → Users, Auth, Follows (strong consistency)
 MongoDB    → Posts, Comments, Likes (high scale writes)

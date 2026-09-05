@@ -147,7 +147,12 @@ WHERE salary <
   SELECT MAX(salary)
   FROM users
 );
+
+
+
 23. Third Highest Salary
+
+
 SELECT salary
 FROM
 (
@@ -157,12 +162,18 @@ FROM
   FROM users
 ) t
 WHERE rnk=3;
+
+
 24. Duplicate Names
 SELECT name,
        COUNT(*)
 FROM users
 GROUP BY name
+
 HAVING COUNT(*) > 1;
+
+
+
 25. Remove Duplicates
 DELETE FROM users
 WHERE id NOT IN
@@ -171,6 +182,9 @@ WHERE id NOT IN
   FROM users
   GROUP BY name
 );
+
+
+
 26. Users Above Average Salary
 SELECT *
 FROM users
@@ -179,6 +193,9 @@ WHERE salary >
   SELECT AVG(salary)
   FROM users
 );
+
+
+
 27. City With Highest Users
 SELECT city,
        COUNT(*) total

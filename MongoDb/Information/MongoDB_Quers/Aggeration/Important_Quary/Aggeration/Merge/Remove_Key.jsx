@@ -1,0 +1,1 @@
+db.jugal.drop()

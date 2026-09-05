@@ -1,7 +1,7 @@
 import express from 'express';
 import router from './router/routes.js';
-import { createTables } from './model/student.js';
-import { createmessage } from './model/message.chat.js';
+import { advaanceTables} from './model/Not_Adavance_Student.js';
+// import { createmessage } from './model/message.chat.js';
 
 const app = express();
 app.use(express.json());
@@ -9,7 +9,7 @@ app.use(express.json());
 const start = async () => {
   try {
     // 1. USERS FIRST
-    await createTables();
+    await advaanceTables();
 
 
     // // // 2. MESSAGES SECOND

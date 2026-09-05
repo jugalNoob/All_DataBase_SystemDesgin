@@ -25,6 +25,7 @@ export const cursor=("/users", async (req, res) => {
 
     // 🔥 Fetch limit + 1 to detect hasMore
     const users = await RegisterGet.find(query)
+    
       .sort({ _id: 1 })   // Important for cursor pagination
       .limit(limit + 1)
       .lean();

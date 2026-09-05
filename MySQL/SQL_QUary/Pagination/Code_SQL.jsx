@@ -1,0 +1,16 @@
+SELECT *
+FROM public.users
+ORDER BY age ASC
+OFFSET 0
+LIMIT 10;
+
+SELECT *
+FROM users
+ORDER BY age ASC
+LIMIT 10 OFFSET 0;
+
+
+SELECT *
+FROM users
+ORDER BY age ASC
+LIMIT 0, 10;

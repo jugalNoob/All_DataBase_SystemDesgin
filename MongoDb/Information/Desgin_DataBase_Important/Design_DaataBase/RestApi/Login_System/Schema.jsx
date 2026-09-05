@@ -22,13 +22,20 @@ Login flow:
 
 
 ✅ Good design
+
 1 unique index (email)
+
 optional search index (name)
+
 password never indexed
+
 🧠 Final memory rule
 
 👉 “Index fields you search, NOT fields you verify.”
 
+
 email → search ✔
+
 name → search ✔
+
 password → verify ❌ (never index)

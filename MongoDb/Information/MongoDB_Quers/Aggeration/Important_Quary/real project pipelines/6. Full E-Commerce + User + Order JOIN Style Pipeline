@@ -1,0 +1,38 @@
+🚀 6. Full E-Commerce + User + Order JOIN Style Pipeline
+🎯 Problem
+join users + orders
+compute spending
+filter active users
+✅ Pipeline
+db.users.aggregate([
+  {
+    $lookup: {
+      from: "orders",
+      localField: "_id",
+      foreignField: "userId",
+      as: "orders"
+    }
+  },
+  {
+    $addFields: {
+      totalSpent: {
+        $sum: "$orders.amount"
+      }
+    }
+  },
+  {
+    $match: {
+      totalSpent: { $gt: 1000 }
+    }
+  },
+  {
+    $project: {
+      name: 1,
+      totalSpent: 1
+    }
+  }
+])
+🧠 Real Use
+CRM dashboards
+admin panels
+SaaS analytics
