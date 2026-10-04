@@ -16,8 +16,12 @@ Database Operation
 Examples:
 
 Password hashing
+
 Logging
+
 Validation
+
+
 18. Pre vs Post Middleware
 Pre Middleware
 
@@ -30,6 +34,8 @@ Before save
 hash password
 
 save user
+
+
 Post Middleware
 
 Runs AFTER operation.
@@ -39,6 +45,8 @@ Example:
 User saved
 
 send email
+
+
 19. What is pre('save')?
 
 Runs before saving document.
@@ -74,6 +82,9 @@ this.password,
 next();
 
 })
+
+
+
 20. What is post('save')?
 
 Runs after saving.
@@ -95,6 +106,8 @@ Use:
 
 Send welcome email
 Logging
+
+
 21. What is pre('find')?
 
 Runs before find query.
@@ -115,15 +128,20 @@ console.log(
 Common backend uses:
 
 Password hashing
+
 Plain password
+
       |
 pre save
       |
 bcrypt hash
       |
 MongoDB
+
 Audit logs
+
 Update user
+
       |
 Middleware
       |

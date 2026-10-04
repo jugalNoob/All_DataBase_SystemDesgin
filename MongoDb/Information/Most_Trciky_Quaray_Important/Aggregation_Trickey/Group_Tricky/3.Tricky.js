@@ -1,3 +1,9 @@
+// Short :::::::::::: with id Impant 
+db.manapis.aggregate([{ $match:{ age:{ $exists:true}} } , {$group:{ _id:'$age'}} , {$sort:{_id:1 }}] )
+
+
+
+
 // check name and age by country ::::::::::::::::::::::
 
 

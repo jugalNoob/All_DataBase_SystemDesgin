@@ -32,7 +32,8 @@ Large distributed systems
 
 NoSQL means Not Only SQL.
 
-It is a database type that does not mainly use relational tables.
+It is a database type that does not mainly 
+use relational tables.
 
 Types of NoSQL databases:
 
@@ -160,7 +161,8 @@ Decimal128
 
 
 8. Difference between JSON and BSON
-JSON	BSON
+
+SON	BSON
 Text format	Binary format
 Human readable	Machine optimized
 Less data types	More data types
@@ -184,7 +186,8 @@ Every document must have _id.
 
 10. Why MongoDB creates _id automatically?
 
-Because MongoDB needs a unique identity for every document.
+Because MongoDB needs a unique identity for
+ every document.
 
 Example:
 

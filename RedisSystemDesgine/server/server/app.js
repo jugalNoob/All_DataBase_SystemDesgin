@@ -1,53 +1,58 @@
-let redis;
-// import    refreshUserCache from 'redis'
+import {
+  redisPub,
+  connectRedis,
+  redisSub,
+  redisClient
+} from "./config/redis.js";
 
-const { json } = require("express");
+
+await connectRedis()
 
 
-// import { refreshUserCache } from "./refreshUserCache.js";
-// import { json } from 'node:stream/consumers';
-// import { cache } from 'react';
 
-// function test(){
 
+
+
+
+// LQuee :::::System  ::::::::::::::::::::
+
+// async function test() {
+//   const obj = {
+//     name: "jugal",
+//     age: 45
+//   };
+
+//   const result = await redisClient.lPush(
+//     "q",
+//     JSON.stringify(obj)
+//   );
+
+//   console.log("queue", result);
 // }
 
-import crypto from "crypto";
+// async function sub() {
 
-function test(){
-    let key='jugal'
+//   let queu=  await redisClient.lRange('q' , 0 , -1)
+// console.log(queu)
+// //   let pop=  await redisClient.lPop('q')
+// //   console.log("Subscribed to channel p",pop);
 
-    let lock_key=key
-    let cache=redis.get(key)
+// //   let lp= await redisClient.lLen('q')
+// //   console.log(lp)
+// }
 
-    if(cache){
-        resizeBy.sen(JSON.parse(cache))
-    }
+// async function start() {
+//   await connectRedis();
 
+//   // First subscribe
+//   await sub();
 
+//   // Then publish
+// //   await test();
+// }
 
-    let lock=redis.setEx(lock_key , 'NX' , 'EX' , 10)
-
-    if(lock){
-
-        try {
-            
-            let st=await finds.find()
-            redis.setEx(key , 45 , st)
-        } finally{
-            redis.del(lock)
-            
-        }
-    }
+// start();
 
 
-    await sleep(1000)
-
-    let cache=redis.get(key)
-
-    if(cache){
-        resizeBy.sen(JSON.parse(cache))
-    }
-
-
-}
+// Pub chnagfle :::::::::::::::::::::::::::::
+// /

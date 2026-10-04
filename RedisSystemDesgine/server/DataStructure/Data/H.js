@@ -1,5 +1,10 @@
 let redis;
 
+redisClient.hSet("n", "user", JSON.stringify(obj))
+
+if you want the whole object as one Hash value.
+
+
 function test(){
 
 let object={

@@ -1,31 +1,30 @@
 import { createClient } from "redis";
 
-// 🔥 Main Redis client (for DB, cache, zset, etc.)
-const redisClient = createClient();
-
-// 🔥 Publisher client
+export const redisClient = createClient();
 export const redisPub = createClient();
-
-// 🔥 Subscriber client
 export const redisSub = createClient();
 
-const connectRedis = async () => {
+redisClient.on("error", (err) => {
+  console.log("Redis Client Error:", err);
+});
+
+redisPub.on("error", (err) => {
+  console.log("Redis Publisher Error:", err);
+});
+
+redisSub.on("error", (err) => {
+  console.log("Redis Subscriber Error:", err);
+});
+
+export const connectRedis = async () => {
   try {
     await redisClient.connect();
     await redisPub.connect();
     await redisSub.connect();
 
-    console.log("✅ Redis Connected (client + pub + sub)");
-  } catch (err) {
-    console.error("Redis connection error:", err);
+    console.log("✅ Redis Connected");
+  } catch (error) {
+    console.log("❌ Redis Connection Error:", error);
+    throw error;
   }
 };
-
-connectRedis();
-
-// error handling
-redisClient.on("error", (err) => console.error("Redis error:", err));
-redisPub.on("error", (err) => console.error("Redis pub error:", err));
-redisSub.on("error", (err) => console.error("Redis sub error:", err));
-
-export default redisClient;

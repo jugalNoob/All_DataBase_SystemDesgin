@@ -1,3 +1,12 @@
+SELECT *
+FROM public.users
+WHERE age > 30
+  AND age > (
+    SELECT AVG(age)
+    FROM public.users
+  );
+  
+
 1.Just only name  
 
 SELECT name

@@ -1,29 +1,40 @@
-const mongoose = require("mongoose");
+// let student=await mongoose.schema({
+// name:{
+//   type:String,
+//   unqiue:true,
+//   required:true,
+//   maxlength:12
+// },
 
-const ui = new mongoose.Schema({
-  name: {
-    type: String,
-    maxlength: 20,
-    required: true,
-    unique: true
-  },
+// email:{
+//   type:String,
+//   unqiue:true,
+//     maxlength:12
+// },
 
-  email: {
-    type: String,
-    maxlength: 20,
-    required: true,
-    unique: true
-  },
+// age:{
+//   type:Number,
+//   unqiue:true,
+// max:10
+// },
 
-  arraobject: [{
-    name: {
-      schoole: String
-    }
-  }]
-});
 
-ui.index({ email: 1 });
+// array:{
+//   hobbies:[String]
+// },
 
-ui.index({ name: 1, email: 1 });
+// arrayObject:[{
+//   name:{
 
-ui.index({ "arraobject.name.schoole": 1 });
+//   }
+// }]
+
+
+// })
+
+
+// student.create('email' , {unqiue:true})
+
+// student.create('name' , 'email')
+
+// student.obj('arrayObject.name')

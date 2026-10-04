@@ -57,6 +57,8 @@ Document
 save()
  |
 MongoDB
+
+
 Difference:
 
 
@@ -116,6 +118,8 @@ name:"Jugal"
 Returns:
 
 Object
+
+
 3. Difference between findById() 
 and findOne()
 findById()
@@ -142,6 +146,9 @@ Example:
 User.findOne({
 email:"abc@gmail.com"
 })
+
+
+
 4. updateOne() vs findOneAndUpdate()
 
 
@@ -285,6 +292,8 @@ After:
 
 city is removed.
 
+
+
 8. What is Upsert?
 
 Upsert means:
@@ -323,6 +332,8 @@ upsert:true
 
 
 Q what is menaing of this?
+
+
 With new: true
 
 

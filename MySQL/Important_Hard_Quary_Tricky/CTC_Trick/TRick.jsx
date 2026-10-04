@@ -1,3 +1,15 @@
+with ADULT AS (
+select * from public.users 
+where age > 20 and age <30
+order by age ASC
+)
+
+select name,country from ADULT
+
+
+
+
+
 with FILTER AS(
 select * from public.users
 where age > 20

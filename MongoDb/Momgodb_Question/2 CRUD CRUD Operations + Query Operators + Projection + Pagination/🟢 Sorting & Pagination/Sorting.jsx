@@ -41,6 +41,8 @@ Means:
 
 Skip first 20
 Return next 10
+
+
 32. How to implement pagination?
 
 Example:

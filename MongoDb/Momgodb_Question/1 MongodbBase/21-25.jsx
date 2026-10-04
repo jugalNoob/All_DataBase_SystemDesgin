@@ -71,7 +71,7 @@ name:String
 const User=
 mongoose.model(
 "User",
-userSchema
+UserSchema
 )
 
 

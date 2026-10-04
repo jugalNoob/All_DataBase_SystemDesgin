@@ -26,6 +26,8 @@ Generated automatically
 Sortable by creation time
 
 12. MongoDB vs MySQL
+
+
 MongoDB
 {
 name:"Jugal",
@@ -103,6 +105,8 @@ Complex joins are harder
 Poor schema design can create problems
 
 Transactions are newer compared
+
+
  to SQL databases
 
 

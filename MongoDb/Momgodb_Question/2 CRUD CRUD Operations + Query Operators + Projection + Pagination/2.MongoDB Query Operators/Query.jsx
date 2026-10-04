@@ -206,6 +206,8 @@ $gt:30
 Means:
 
 age is NOT greater than 30
+
+
 22. What is $exists?
 
 Checks field existence.
@@ -219,6 +221,8 @@ phone:{
 $exists:true
 }
 }
+
+
 23. What is $regex?
 
 Pattern matching.

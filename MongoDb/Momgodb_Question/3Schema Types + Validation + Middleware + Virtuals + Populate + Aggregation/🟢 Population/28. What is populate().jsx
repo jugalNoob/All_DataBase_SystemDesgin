@@ -61,11 +61,17 @@ Comments
 Instead of multiple queries.
 
 30. Populate vs Aggregation $lookup
+
 Populate	$lookup
+
 Mongoose feature	MongoDB feature
+
 Application side	Database side
+
 Easier syntax	More powerful
+
 Good for simple relations	Good for complex joins
+
 31. When avoid Populate?
 
 Avoid when:

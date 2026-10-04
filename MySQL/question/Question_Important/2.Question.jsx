@@ -35,6 +35,8 @@ Output:
 
 
 14. RANK()
+
+
 SELECT
 RANK() OVER(
 ORDER BY salary DESC
