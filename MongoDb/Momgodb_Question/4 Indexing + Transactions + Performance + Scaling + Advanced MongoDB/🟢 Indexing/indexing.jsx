@@ -69,8 +69,12 @@ With index:
 email index
      |
 Direct user
+
+
 3. Types of Indexes
+
 1. Single Field Index
+
 
 Index on one field.
 
@@ -79,11 +83,14 @@ Example:
 db.users.createIndex({
 age:1
 })
+
+
 2. Compound Index
 
 Index on multiple fields.
 
 Example:
+
 
 db.users.createIndex({
 country:1,
@@ -96,6 +103,8 @@ User.find({
 country:"India",
 age:26
 })
+
+
 3. Unique Index
 
 Prevents duplicate values.
@@ -121,6 +130,8 @@ Not allowed:
 
 a@gmail.com
 a@gmail.com
+
+
 4. Text Index
 
 Used for text searching.
@@ -138,6 +149,8 @@ $text:{
 $search:"phone"
 }
 })
+
+
 5. TTL Index
 
 TTL = Time To Live

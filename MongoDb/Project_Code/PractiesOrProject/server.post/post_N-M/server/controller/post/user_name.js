@@ -1,19 +1,26 @@
 
 // import { WriteConcernError } from "mongodb";
-import User from "../../model/Chat_Base/user_Info.js";
+import  {schemalogin} from  '../../model/login/student.js'
 
 export const createUser = async (req, res) => {
 
   try {
 
-    const {name , email}=req.body
-
-  const user = await User.create(
-    [{ name, email }],
+    const {name , email,password ,hobbies, array}=req.body
+  const user = await schemalogin.create(
+    [{   name: req.body.name,
+  email: req.body.email,
+  password: req.body.password,
+  hobbies: req.body.hobbies,
+  array: req.body.array }],
     { writeConcern: { w: "majority", wtimeout: 2000 } }
   );
 
-  res.status(201).json({
+  // 2. Generate random number and save using your custom method
+  await user[0].mains();
+
+
+res.status(201).json({
     message: "User created",
     user: user[0]
   });

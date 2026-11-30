@@ -1,0 +1,14 @@
+2. How does it happen?
+Transaction A                  Transaction B
+-------------                  -------------
+Read Jugal = Yes               Read Rahul = Yes
+Read Rahul = Yes               Read Jugal = Yes
+Decide to go off duty          Decide to go off duty
+Update Jugal = No              Update Rahul = No
+COMMIT                         COMMIT
+             |
+             v
+     Nobody is on duty!
+
+
+The important point is that the transactions update different records. A basic conflict check that only looks for two transactions writing the same row might not detect the problem.

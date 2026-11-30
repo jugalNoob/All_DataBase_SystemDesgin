@@ -1,3 +1,16 @@
+
+
+SELECT
+    p.id,
+    p.amount,
+    p.user_id,
+    u.name
+FROM public.payments p
+JOIN public.users u
+    ON p.user_id = u.id;
+
+
+    
 Payment 
 | id | user_id | amount |
 | -: | ------: | -----: |

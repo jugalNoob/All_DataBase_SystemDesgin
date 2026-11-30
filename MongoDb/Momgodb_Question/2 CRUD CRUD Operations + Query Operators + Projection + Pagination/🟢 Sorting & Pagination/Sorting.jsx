@@ -1,4 +1,6 @@
 🟢 Sorting & Pagination
+
+
 29. How to sort documents?
 
 Example:
@@ -16,6 +18,8 @@ User.find()
 .sort({
 age:-1
 })
+
+
 30. What is limit()?
 
 Limits number of documents.
@@ -29,6 +33,7 @@ Returns only 10 users.
 
 31. What is skip()?
 
+
 Skips documents.
 
 Example:
@@ -41,6 +46,7 @@ Means:
 
 Skip first 20
 Return next 10
+
 
 
 32. How to implement pagination?
@@ -78,7 +84,9 @@ skip(1000000)
 MongoDB:
 
 Read 1 million documents
+
 Discard them
+
 Return next data
 
 Slow.

@@ -17,6 +17,8 @@ Advantages:
 
 Faster reads
 Single query
+
+
 32. Referenced Data
 
 Stores relation using ObjectId.

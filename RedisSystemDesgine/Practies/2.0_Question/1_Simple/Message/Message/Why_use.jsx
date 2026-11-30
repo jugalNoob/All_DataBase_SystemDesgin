@@ -1,4 +1,6 @@
-Yes. The main reason to use a message system is to avoid doing every task directly inside the request.
+Yes. The main reason to use a message 
+system is to avoid doing every task
+ directly inside the request.
 
 Direct update
 
@@ -70,7 +72,8 @@ Signup API
  ├── Analytics
  └── Database
 
-If the email service is slow or down, your signup request can become slow or fail.
+If the email service is slow or down, your signup request 
+can become slow or fail.
 
 With messaging:
 

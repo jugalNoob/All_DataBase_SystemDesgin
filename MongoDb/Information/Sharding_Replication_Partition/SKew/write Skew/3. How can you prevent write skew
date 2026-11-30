@@ -1,0 +1,33 @@
+3. How can you prevent write skew?
+Solution 1: Use Serializable isolation
+A database's SERIALIZABLE isolation level prevents transactions from committing if their combined effect cannot be explained by a valid serial execution. The database may abort one transaction, so your application must be ready to retry it.
+
+PostgreSQL example:
+BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+
+SELECT COUNT(*)
+FROM doctors
+WHERE on_duty = TRUE;
+
+-- Application checks that at least one other doctor
+-- will remain on duty.
+
+UPDATE doctors
+SET on_duty = FALSE
+WHERE id = 1;
+
+COMMIT;
+
+
+If a concurrent transaction creates a serialization conflict, PostgreSQL can abort one transaction. The application must handle that failure and retry when appropriate.
+
+Important: The application must enforce the business rule correctly, and the transaction must use the appropriate isolation level.
+Solution 2: Lock the rows you depend on
+You can lock the relevant rows with SELECT ... FOR UPDATE in a transaction, then check the rule and update a doctor.
+
+However, simply locking rows returned by a query is not always sufficient to prevent write skew. You need to lock a shared coordination row or otherwise ensure every transaction follows the same locking protocol.
+Solution 3: Use a shared coordination record
+Another design is to maintain a single shared record representing whether the hospital must keep a doctor on duty. Every transaction that changes duty status must coordinate through that record.
+
+This serializes conflicting decisions, but it can also create a bottleneck.
+4. Dirty Read vs Write Skew

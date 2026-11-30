@@ -1,0 +1,1 @@
+const stats = await mongoose.connection.db.stats();

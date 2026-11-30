@@ -1,0 +1,9 @@
+CREATE TABLE public.outbox (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER,
+    name VARCHAR(20) NOT NULL,
+    status VARCHAR(20) DEFAULT 'PENDING'
+        CHECK (status IN ('PENDING', 'COMPLETE', 'ERROR')),
+    count INTEGER DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

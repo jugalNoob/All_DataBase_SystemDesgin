@@ -41,6 +41,8 @@ Advanced Database Problems
 ├──38. Disaster Recovery (DR)
 ├──39. Failback
 ├──40. Geo Replication
+
+
 Must Know for Senior Backend
 ✔ Replication
 ✔ Sharding
@@ -60,6 +62,8 @@ Must Know for Senior Backend
 ✔ Indexing
 ✔ Caching
 ✔ Load Balancer
+
+
 MongoDB Advanced Topics
 MongoDB
 │
@@ -82,22 +86,12 @@ MongoDB
 ├── Change Streams
 ├── Transactions
 └── TTL Index
-PostgreSQL Advanced
-PostgreSQL
-│
-├── WAL
-├── VACUUM
-├── MVCC
-├── Partitioning
-├── Logical Replication
-├── Physical Replication
-├── Streaming Replication
-├── PITR
-├── Checkpoint
-├── Autovacuum
-├── Parallel Query
-└── Index Types
+
+
+
+
 Very Important System Design Problems
+
 1. Thundering Herd Problem
 2. Cache Stampede
 3. Cache Avalanche
@@ -118,5 +112,29 @@ Very Important System Design Problems
 18. Event Sourcing
 19. CDC (Change Data Capture)
 20. Distributed Lock
+
+
+
+
+
+PostgreSQL Advanced
+
+
+PostgreSQL
+│
+├── WAL
+├── VACUUM
+├── MVCC
+├── Partitioning
+├── Logical Replication
+├── Physical Replication
+├── Streaming Replication
+├── PITR
+├── Checkpoint
+├── Autovacuum
+├── Parallel Query
+└── Index Types
+
+
 
 If you learn these topics along with your existing notes on Replication, Sharding, Partitioning, Backup/Recovery, and Consistency Models, you'll cover most of the database and distributed systems concepts expected in senior backend and system design interviews.

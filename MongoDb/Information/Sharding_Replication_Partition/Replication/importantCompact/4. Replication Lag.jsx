@@ -87,6 +87,8 @@ Secondaries continuously pull oplog entries.
 
 
 Flow
+
+
 Client Write
     ↓
 Primary

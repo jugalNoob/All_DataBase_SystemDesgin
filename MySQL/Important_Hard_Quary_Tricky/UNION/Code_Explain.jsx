@@ -1,4 +1,6 @@
-UNION in SQL is used to combine the results of two or more SELECT queries into one result, while removing duplicate rows.
+UNION in SQL is used to combine 
+the results of two or more
+ SELECT queries into one result, while removing duplicate rows.
 
 Simple example
 

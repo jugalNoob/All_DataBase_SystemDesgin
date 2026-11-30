@@ -1,6 +1,7 @@
 What is Messaging?
 
-Messaging means sending information from one part of a system to another part of a system.
+Messaging means sending information from one part of a system to 
+another part of a system.
 
 Think of it like sending a WhatsApp message:
 
@@ -9,6 +10,8 @@ Person A  ─── message ───>  Person B
 In software:
 
 Service A  ─── message ───>  Service B
+
+
 Simple example
 
 Suppose a user signs up:

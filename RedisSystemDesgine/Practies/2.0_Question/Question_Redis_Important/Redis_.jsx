@@ -4,9 +4,11 @@
 1. What is Redis?
 
 Redis is a very fast in-memory data store used to store data
+
  temporarily or quickly access frequently used data.
 
 2. Why do we use Redis?
+
 We use Redis for:
 Caching
 Sessions
@@ -97,10 +99,15 @@ GET name
 
 
 What is TTL in Redis?
+
 What happens when a Redis key expires?
+
 What is SETEX?
+
 What is DEL?
+
 What is EXISTS?
+
 What is INCR and DECR?
 
 1 . 

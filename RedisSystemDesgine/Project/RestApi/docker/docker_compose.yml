@@ -1,0 +1,79 @@
+services:
+
+  redis-master-1:
+    image: redis:7.4
+    container_name: redis-master-1
+    command: >
+      redis-server
+      --port 6379
+      --cluster-enabled yes
+      --cluster-config-file nodes.conf
+      --cluster-node-timeout 5000
+      --appendonly yes
+    ports:
+      - "7001:6379"
+
+  redis-master-2:
+    image: redis:7.4
+    container_name: redis-master-2
+    command: >
+      redis-server
+      --port 6379
+      --cluster-enabled yes
+      --cluster-config-file nodes.conf
+      --cluster-node-timeout 5000
+      --appendonly yes
+    ports:
+      - "7002:6379"
+
+  redis-master-3:
+    image: redis:7.4
+    container_name: redis-master-3
+    command: >
+      redis-server
+      --port 6379
+      --cluster-enabled yes
+      --cluster-config-file nodes.conf
+      --cluster-node-timeout 5000
+      --appendonly yes
+    ports:
+      - "7003:6379"
+
+  redis-replica-1:
+    image: redis:7.4
+    container_name: redis-replica-1
+    command: >
+      redis-server
+      --port 6379
+      --cluster-enabled yes
+      --cluster-config-file nodes.conf
+      --cluster-node-timeout 5000
+      --appendonly yes
+    ports:
+      - "7004:6379"
+
+  redis-replica-2:
+    image: redis:7.4
+    container_name: redis-replica-2
+    command: >
+      redis-server
+      --port 6379
+      --cluster-enabled yes
+      --cluster-config-file nodes.conf
+      --cluster-node-timeout 5000
+      --appendonly yes
+    ports:
+      - "7005:6379"
+
+  redis-replica-3:
+    image: redis:7.4
+    container_name: redis-replica-3
+    command: >
+      redis-server
+      --port 6379
+      --cluster-enabled yes
+      --cluster-config-file nodes.conf
+      --cluster-node-timeout 5000
+      --appendonly yes
+    ports:
+      - "7006:6379"

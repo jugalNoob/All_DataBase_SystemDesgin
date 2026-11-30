@@ -1,0 +1,28 @@
+import redisClient from "../../../config/redis.connect/connect.js";
+import { Login } from "../../model/mongodb/Login/login.js";
+
+export const postusers = async (req, res) => {
+  try {
+    const { name, email } = req.body;
+
+    const userpost = await Login.create({
+      name,
+      email
+    });
+
+    // Redis cache invalidation
+    await Promise.all([
+      redisClient.del("users:all"),
+      redisClient.del("users:list")
+    ]);
+
+    res.status(201).json(userpost);
+
+  } catch (error) {
+    console.log(error);
+
+    res.status(500).json({
+      message: "Failed to create user"
+    });
+  }
+};

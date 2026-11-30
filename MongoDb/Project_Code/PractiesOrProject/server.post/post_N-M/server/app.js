@@ -1,18 +1,17 @@
-import express from 'express'
-import router from './routers/router.js'
-import { connectMongo} from './db/conn.js'
+import express from "express";
+// import cors from "cors";
+import {connectMongo} from './db/conn.js'
+import  router  from "./routers/router.js";
 
-const app=express()
+export const app = express();
 
-app.use(express.json())
 
+
+app.use(express.json());
+
+app.use(router);
 await connectMongo()
 
-
-app.use(router)
-
-const port=9000
-
-app.listen(port , ()=>{
-    console.log(port)
+app.listen(9000 , ()=>{
+    console.log(9000)
 })

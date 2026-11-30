@@ -5,10 +5,14 @@ A queue stores jobs/messages and gives them to workers for processing.
 Queue = work sharing.
 
 2. What is a Redis Queue?
-A Redis Queue uses Redis data structures to store jobs until workers process them.
+A Redis Queue uses Redis data structures to store jobs until 
+workers process them.
+
+
 Example: LPUSH → add job, RPOP → remove job.
 
 3. What is a Producer?
+
 A Producer creates and sends jobs to the queue.
 Example: Signup service adds an email job.
 
@@ -17,7 +21,9 @@ A Consumer/Worker takes jobs from the queue and processes them.
 Example: Worker takes an email job and sends the email.
 
 5. How does a Queue work?
+
 Producer → Queue → Worker.
+
 The queue stores jobs and workers process them.
 
 6. Why use a Queue instead of a direct function/API call?
@@ -67,9 +73,18 @@ ACK means the worker tells the queue: "I successfully processed this job."
 If processing fails before acknowledgment, the system can retry the job.
 
 17. What is a Dead-Letter Queue (DLQ)?
-A DLQ stores jobs that repeatedly fail after the allowed number of retries.
-It allows developers to inspect and fix failed jobs later.
+
+A DLQ stores jobs that repeatedly fail 
+after the allowed number of retries.
+It allows developers to inspect and fix failed jobs later
+.
 
 18. How do you prevent duplicate job processing?
-Use job IDs/idempotency, proper acknowledgment, and locking/deduplication mechanisms.
-The goal is to make processing safe even if a job is delivered more than once.
+
+
+Use job IDs/idempotency, proper acknowledgment,
+
+and locking/deduplication mechanisms.
+
+The goal is to make processing safe even if a 
+job is delivered more than once.

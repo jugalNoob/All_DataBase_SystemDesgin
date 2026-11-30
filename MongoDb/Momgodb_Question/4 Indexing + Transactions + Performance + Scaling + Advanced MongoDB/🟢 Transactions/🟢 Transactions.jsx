@@ -16,6 +16,8 @@ Both operations must happen.
 If one fails:
 
 Rollback
+
+
 10. Why use Transactions?
 
 Used when data consistency is important.
@@ -26,6 +28,8 @@ Banking
 Payments
 Orders
 Inventory
+
+
 11. What is a Session?
 
 A session represents a connection context for transactions.
@@ -36,6 +40,8 @@ const session =
 await mongoose.startSession();
 
 session.startTransaction();
+
+
 12. How Transactions work in MongoDB?
 
 Example:
@@ -98,6 +104,8 @@ Success?
 Yes       No
 
 Commit   Rollback
+
+
 13. What are ACID properties?
 
 ACID:

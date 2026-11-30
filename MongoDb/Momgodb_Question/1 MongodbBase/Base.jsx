@@ -1,9 +1,7 @@
 1. What is MongoDB?
 
-MongoDB is a NoSQL document-based 
-database that stores data in 
-BSON documents instead of rows and tables.
-
+MongoDB is a document-based NoSQL database used to 
+store, manage, update, and retrieve data.
 Example:
 
 SQL Table:
@@ -28,22 +26,114 @@ Flexible schema
 Large distributed systems
 
 
+
+2. What is a document-based database?
+
+A document-based database stores data in the form 
+of documents rather than traditional rows and columns.
+
+
+A document is a collection of related information, usually represented in a JSON-like structure.
+For example, a user document:
+MongoDB Database
+
+users collection
+
+Document 1
+{
+  "name": "Jugal",
+  "age": 22
+}
+
+Document 2
+{
+  "name": "Rahul",
+  "age": 25
+}
+
+
+
+MongoDB organizes data like this:
+
+- Database: Contains collections.
+
+- Collection: Contains related documents.
+
+- Document: Contains fields and values.
+
+- Field: A property such as name, age, or email.
+
+
+
+3. MongoDB vs SQL database
+
+
+Let's store the same user information in
+ two databases.
+
+
+SQL (MySQL)
+
+Rows and columns
+
+| name  | age |
+|-------|-----|
+| Jugal | 22  |
+| Rahul | 25  |
+
+
+MongoDB
+
+Documents
+
+{ name: "Jugal", age: 22 }
+
+{ name: "Rahul", age: 25 }
+
+Feature	SQL database	MongoDB
+
+
+Data structure	Tables	Collections
+
+Data records	Rows	Documents
+
+
+Data format	Columns with defined types
+	BSON documents
+
+Schema	Usually predefined	Flexible
+
+Query language	SQL	MongoDB Query Language
+
+
+
+
+
 2. What is NoSQL?
 
 NoSQL means Not Only SQL.
 
 It is a database type that does not mainly 
+
+
 use relational tables.
 
 Types of NoSQL databases:
 
 Document Database
+
 MongoDB
+
 Key-Value Database
+
 Redis
+
 Column Database
+
 Cassandra
+
 Graph Database
+
 Neo4j
 
 
@@ -110,6 +200,7 @@ users collection
 {
  name:"Rahul"
 }
+
 6. What is a Document?
 
 A document is a single record in MongoDB.
@@ -163,9 +254,13 @@ Decimal128
 8. Difference between JSON and BSON
 
 SON	BSON
+
 Text format	Binary format
+
 Human readable	Machine optimized
+
 Less data types	More data types
+
 Used for API communication	Used internally by MongoDB
 
 
@@ -187,6 +282,8 @@ Every document must have _id.
 10. Why MongoDB creates _id automatically?
 
 Because MongoDB needs a unique identity for
+
+
  every document.
 
 Example:

@@ -69,7 +69,9 @@ All these are stored inside one database.
 3. What is a Table?
 
 A table stores related data
+
  in rows and columns.
+
 
 Example:
 
@@ -111,6 +113,7 @@ age
 5. What is a Primary Key?
 
 A Primary Key uniquely identifies
+
  every row in a table.
 
 Example:
@@ -139,6 +142,7 @@ Only one primary key per table
 6. What is a Foreign Key?
 
 A Foreign Key creates a
+
  relationship between two tables.
 
 Example:
@@ -243,6 +247,8 @@ NULL
 9. What is a DEFAULT Constraint?
 
 A DEFAULT value is automatically
+
+
  inserted when no value is provided.
 
 Example:
@@ -329,7 +335,8 @@ indexes must also be updated
 
 11. Difference between DELETE, TRUNCATE, and DROP
 DELETE	TRUNCATE	DROP
-Removes selected rows	Removes all rows	Removes the entire table
+Removes selected rows	Removes 
+all rows	Removes the entire table
 WHERE can be used	WHERE cannot be used	Deletes table structure and data
 Can usually be rolled back inside a transaction (DB-dependent)	Often minimally logged and faster	Removes the table completely
 Table remains	Table remains	Table no longer exists
@@ -354,11 +361,20 @@ Table
 Data
 Structure
 Indexes
+
+
 12. Difference between CHAR and VARCHAR
+
+
 CHAR	VARCHAR
+
 Fixed length	Variable length
+
 Faster for fixed-size data	Saves storage for varying-length data
+
 Pads unused spaces	Stores only actual characters
+
+
 Best for fixed values like country codes	Best for names, emails, addresses
 
 Example:
@@ -392,7 +408,10 @@ Real-world Usage
 Use CHAR for:
 
 Gender (M, F)
+
+
 Country code (IN, US)
+
 Fixed-length codes
 
 Use VARCHAR for:

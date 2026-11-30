@@ -268,6 +268,8 @@ Mumbai
 Without DISTINCT:
 
 SELECT city
+
+
 FROM users;
 
 Output:
@@ -312,6 +314,8 @@ Q: What happens if you run UPDATE users SET age = 30;
 
 
 Answer: Every row in the users 
+
+
 table will have age updated to 30.
 
 Q: What happens if you run DELETE FROM users;

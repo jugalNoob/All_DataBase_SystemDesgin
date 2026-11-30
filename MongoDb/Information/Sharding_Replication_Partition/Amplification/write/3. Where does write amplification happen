@@ -1,0 +1,23 @@
+3. Where does write amplification happen?
+A. MongoDB
+
+Every index that needs updating adds work to insert, update, and delete operations. MongoDB also uses journaling for durability. 
+
+MongoDB Docs
++1
+
+
+
+
+Example: updating one user's email may require updating the document and indexes that contain the email.
+
+B. Redis or other key-value databases
+
+Redis and other storage systems can perform extra writes depending on their persistence and storage configuration. The exact write amplification depends on the system; caching alone does not necessarily reduce it.
+
+C. RocksDB and Cassandra-style storage engines
+
+Some storage engines use an LSM-tree. Data may first be written to a log and an in-memory structure, then flushed to files and rewritten during compaction. That rewriting can cause substantial write amplification. 
+
+GitHub
++1

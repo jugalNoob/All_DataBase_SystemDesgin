@@ -1,5 +1,0 @@
-| Layer   | Model                           |
-| ------- | ------------------------------- |
-| MongoDB | Strong consistency per document |
-| Kafka   | Eventual consistency            |
-| System  | Event-driven consistency        |

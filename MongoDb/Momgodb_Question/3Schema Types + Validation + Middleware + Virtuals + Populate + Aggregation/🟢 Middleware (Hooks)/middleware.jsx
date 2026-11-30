@@ -23,6 +23,8 @@ Validation
 
 
 18. Pre vs Post Middleware
+
+
 Pre Middleware
 
 Runs BEFORE operation.
@@ -146,6 +148,8 @@ Update user
 Middleware
       |
 Create log
+
+
 23. Can middleware modify data?
 
 Yes.
@@ -166,7 +170,7 @@ next();
 Input:
 
 jugal
-
+close
 Stored:
 
 JUGAL

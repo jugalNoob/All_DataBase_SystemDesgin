@@ -1,9 +1,12 @@
 Absolutely. Here are simple interview-ready answers for each Level 2 question, with examples.
 
 🟢 MySQL Level 2 — Questions & Answers
+
+
 1. How do you create a database?
 
 Answer:
+
 We use CREATE DATABASE to create a new database.
 
 CREATE DATABASE company;
@@ -11,12 +14,17 @@ CREATE DATABASE company;
 To use it:
 
 USE company;
+
+
 2. How do you create a table?
 
 Answer:
-We use CREATE TABLE and define the columns and their data types.
+We use CREATE TABLE and define the columns
+ and their data types.
+
 
 CREATE TABLE users (
+    
     id INT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(100),
     age INT,

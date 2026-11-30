@@ -11,8 +11,10 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "bloom-filters": "^3.0.4",
     "express": "^5.2.1",
     "mongodb": "^7.1.0",
-    "mongoose": "^9.3.1"
+    "mongoose": "^9.3.1",
+    "zod": "^4.6.5"
   }
 }

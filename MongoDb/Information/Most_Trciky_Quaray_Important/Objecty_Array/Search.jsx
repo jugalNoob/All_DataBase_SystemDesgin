@@ -1,3 +1,35 @@
+Searh Important Tricky :::::::::::::::::::::::::::
+
+Important difference
+
+Any timer has hours >= 10:
+
+db.objectarray.find({
+  "timers.hours": { $gte: 10 }
+})
+
+Second timer specifically has hours >= 10:
+
+db.objectarray.find({
+  "timers.1.hours": { $gte: 10 }
+})
+
+Think of it as:
+
+timers
+  │
+  ├── 0 → Coding  → hours
+  │
+  └── 1 → Meeting → hours
+             ↑
+          second object
+
+So "timers.1.hours" = second object → hours.
+
+
+
+#
+
 db.objectarray.find({'timers.hours':5})
 
 db.objectarray.aggregate([{ $unwind:{ path:'$timers' , includeArrayIndex:'jugal' } } , {$limit:2}])

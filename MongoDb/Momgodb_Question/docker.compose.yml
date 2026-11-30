@@ -1,0 +1,14 @@
+version: '3.4'
+
+services:
+  image : 'mongo'
+  port : '2701 - 2701'
+
+  contriner-name: '1 replication'
+
+  depand: 
+
+  - mongotwo 
+  - mongothree
+
+  

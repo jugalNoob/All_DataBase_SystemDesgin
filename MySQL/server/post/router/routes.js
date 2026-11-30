@@ -5,10 +5,12 @@ import {  createUser  } from '../controller/Join.Post/Post.join.js';
 import {createMessage} from '../controller/Join.Post/message.Join.js'
 import { getAllUsers } from '../controller/get/Search.get.js';
 // POST /users
+import {test} from '../controller/get/Simple_Search.js'
+import {testjoin} from '../controller/get/Join.get.js'
 
 
-
-
+router.get('/get' , test)
+router.get('/join' , testjoin)
 router.post('/message', async (req, res) => {
   const { from_user_id, to_user_id, message } = req.body;
 

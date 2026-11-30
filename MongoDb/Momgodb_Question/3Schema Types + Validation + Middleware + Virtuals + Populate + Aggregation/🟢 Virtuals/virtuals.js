@@ -46,12 +46,17 @@ Examples:
 fullName
 profileURL
 age calculation
+
+
+
 26. Virtual vs Actual Field
 Virtual	Actual Field
 Not stored	Stored
 Calculated	Saved
 No database space	Uses storage
 Faster changes	Requires update
+
+
 27. Can Virtuals be stored?
 
 No.
